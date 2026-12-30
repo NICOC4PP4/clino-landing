@@ -417,7 +417,7 @@
             Además de esta maqueta, dejamos una vista previa real en producción con turnos de los próximos 14 días, reglas de prepaga y bandeja de recetas:
           </div>
           <div id="heroPortalUrlText" class="proto-live-card-url">clino-app-khaki.vercel.app/c/consultorio-colegiales</div>
-          <a id="heroPortalCardBtn" href="https://clino-app-khaki.vercel.app/c/consultorio-colegiales" class="btn btn-accent btn-sm" style="justify-self: start;" target="_blank" rel="noopener">Probar portal real ahora →</a>
+          <a id="heroPortalCardBtn" href="https://clino-app-khaki.vercel.app/c/consultorio-colegiales" class="btn btn-sm" style="justify-self: start; background: #C46D4E; color: #FFFFFF; border-color: #C46D4E; padding: 9px 15px; border-radius: 9px; text-decoration: none; font-weight: 700;" target="_blank" rel="noopener">Probar portal real ahora →</a>
           <div style="font-size: 0.74rem; color: #9BB8B7;">
             Sin tarjeta · Sin permanencia · Datos de ejemplo editables en 48 hs.
           </div>
@@ -668,8 +668,17 @@
         lowerAll.includes("soler wellness") || lowerAll.includes("olaguer") ||
         lowerAll.includes("fusis") || lowerAll.includes("consultorios vip")
       );
-      const isOdonto = !isAgency && !isCoworking && (lowerAll.includes("odont") || lowerAll.includes("dental") || lowerAll.includes("implantes"));
-      const isKinesio = !isAgency && !isCoworking && (lowerAll.includes("kinesi") || lowerAll.includes("osteopat") || lowerAll.includes("rehab"));
+      const isPoli = lowerAll.includes("policonsultorio") || lowerAll.includes("clínica médica") || lowerAll.includes("especialidades") || lowerAll.includes("centro médico");
+      const isOdonto = !isAgency && !isCoworking && (
+        clinicName.toLowerCase().includes("odont") ||
+        clinicName.toLowerCase().includes("dental") ||
+        (!isPoli && (lowerAll.includes("odont") || lowerAll.includes("dental") || lowerAll.includes("implantes")))
+      );
+      const isKinesio = !isAgency && !isCoworking && !isOdonto && (
+        clinicName.toLowerCase().includes("kinesi") ||
+        clinicName.toLowerCase().includes("rehab") ||
+        (!isPoli && (lowerAll.includes("kinesi") || lowerAll.includes("osteopat")))
+      );
 
       // Resolve real live portal URL
       let portalParam = (params.get("portal") || "").trim();
