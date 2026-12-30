@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clino — Tu consultorio online, tus reglas de prepagas y cero peajes</title>
+  <meta name="description" content="Portal propio de turnos, reglas reales de obras sociales y prepagas, bandeja separada de recetas y estudios, y recordatorios por WhatsApp para consultorios y policonsultorios en Argentina." />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:title" content="Clino — Gestión clínica y portal propio para consultorios en Argentina" />
+  <meta property="og:description" content="Reemplazá DrApp, iTurnos y el caos de WhatsApp. Migración llave en mano en 48 hs y programa de Consultorios Fundadores sin costo inicial." />
+  <meta property="og:image" content="./assets/hero-clinic.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Clino — Tu consultorio, tus reglas de prepagas y tus pacientes" />
+  <meta name="twitter:description" content="Turnos filtrados por plan exacto de prepaga, pedidos ordenados de recetas y estudios, y 0% comisión por Mercado Pago." />
+
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+  <!-- Google Fonts: Instrument Serif + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Clino",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "es-AR",
+    "description": "Plataforma de gestión clínica y portal propio para consultorios médicos y policonsultorios en Argentina: turnos con reglas por plan de prepaga, bandeja de recetas y estudios, y recordatorios por WhatsApp.",
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "ARS",
+      "price": "14950",
+      "description": "Programa Consultorios Fundadores: 60 a 90 días bonificados y 50% de descuento congelado."
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-link" aria-label="Inicio de Clino">
+        <img src="./assets/favicon.svg" alt="" class="brand-mark" width="30" height="30" />
+        <span>clino</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="#diferencial" class="nav-link">Por qué Clino</a>
+        <a href="#demo-interactiva" class="nav-link">Demo en vivo</a>
+        <a href="#calculadora" class="nav-link">Calculadora ROI</a>
+        <a href="#fundadores" class="nav-link">Fundadores</a>
+        <a href="#preguntas" class="nav-link">Preguntas</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://clino-app-khaki.vercel.app/ingresar" class="btn btn-secondary btn-sm header-cta-desktop" target="_blank" rel="noopener">Ingresar al panel</a>
+        <a href="https://clino-app-khaki.vercel.app/alta" class="btn btn-primary btn-sm header-cta-desktop" target="_blank" rel="noopener">Crear cuenta (60d)</a>
+        <button id="mobileMenuBtn" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileMenu" class="mobile-menu" aria-label="Navegación móvil">
+      <a href="#diferencial" class="nav-link">Por qué Clino</a>
+      <a href="#demo-interactiva" class="nav-link">Demo en vivo</a>
+      <a href="#calculadora" class="nav-link">Calculadora ROI</a>
+      <a href="#fundadores" class="nav-link">Programa Fundadores</a>
+      <a href="#preguntas" class="nav-link">Preguntas frecuentes</a>
+      <a href="https://clino-app-khaki.vercel.app/ingresar" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Ingresar al panel</a>
+      <a href="https://clino-app-khaki.vercel.app/alta" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Crear cuenta (60d)</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Diseñado en Buenos Aires junto a médicos en ejercicio</span>
+          <h1 class="hero-title">
+            Tu consultorio, tus reglas de prepagas y tus pacientes. <span class="serif-em">Sin peajes ni caos de WhatsApp.</span>
+          </h1>
+          <p class="hero-lead">
+            Clino reemplaza turneros genéricos y chats interminables con un portal web de marca propia: filtra planes exactos de obras sociales antes de mostrar horarios, ordena pedidos de recetas y estudios aparte, y reduce ausencias sin cobrarle cargos sorpresa a tus pacientes.
+          </p>
+          <div class="hero-cta-group">
+            <a href="https://clino-app-khaki.vercel.app/alta" class="btn btn-primary" target="_blank" rel="noopener">Dar de alta mi centro (60 días gratis)</a>
+            <a href="https://clino-app-khaki.vercel.app/c/consultorio-colegiales" class="btn btn-secondary" target="_blank" rel="noopener">Probar app en vivo →</a>
+            <a href="#fundadores" class="nav-link" style="align-self: center; font-weight: 600;">Postular al Programa Fundadores</a>
+          </div>
+          <div class="hero-proof-strip">
+            <div class="proof-item">
+              <strong>0% peaje al paciente</strong>
+              <span>Tu portal es tuyo, sin cargos tipo Crontu ni competencia al lado.</span>
+            </div>
+            <div class="proof-item">
+              <strong>Migración en 48 hs</strong>
+              <span>Cargamos tus médicos, horarios y cartillas por vos.</span>
+            </div>
+            <div class="proof-item">
+              <strong>Precios en pesos</strong>
+              <span>Sin contratos anuales atados al dólar ni comisiones en señas.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-image-frame">
+            <img src="./assets/hero-clinic.png" alt="Consultorio médico luminoso y sereno en Buenos Aires" width="1200" height="900" />
+          </div>
+          <div class="hero-caption-card">
+            <div>
+              <div class="hero-caption-title">Validado en Consultorio Delgado · Colegiales, CABA</div>
+              <div class="hero-caption-sub">Clínica Médica y Ginecología (UBA / AMA / SOGIBA). Reemplazó iTurnos y DrApp con portal propio y 4,8★ en Google.</div>
+            </div>
+            <span class="caption-tag">Caso real</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Por qué Clino -->
+    <section id="diferencial" class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Por qué nos eligen médicos y secretarias</span>
+          <h2 class="section-title">Los turneros comunes fallan en lo que pasa todos los días en Argentina.</h2>
+          <p class="section-desc">
+            No armamos otro calendario genérico. Productizamos las tres fricciones que desbordan la recepción y el celular personal de los profesionales.
+          </p>
+        </div>
+
+        <div class="diff-grid">
+          <article class="editorial-card">
+            <span class="card-index">01 / COBERTURAS REALES</span>
+            <h3>Reglas exactas por plan y primera vez</h3>
+            <p>
+              Configurá qué médico toma cada plan de OSDE, Swiss Medical u Omint, bloqueá primeras consultas en obras sociales con cupo cerrado (ej. Galeno habitual únicamente) y definí aperturas programadas los días 1 y 15.
+            </p>
+            <div class="card-vs">
+              <strong>Frente a iTurnos / Doctoralia:</strong> evita que el paciente saque mal el turno y lo rebote recepción en puerta.
+            </div>
+          </article>
+
+          <article class="editorial-card">
+            <span class="card-index">02 / BANDEJA POST-CONSULTA</span>
+            <h3>Chau fotos de análisis y recetas a la noche</h3>
+            <p>
+              El paciente entra a pestañas separadas para pedir renovación de recetas (compatibles con Ley 27.553 / RCTA / ReNaPDiS), adjuntar estudios o consultar honorarios virtuales, con estados claros y arancel opcional.
+            </p>
+            <div class="card-vs">
+              <strong>Frente al WhatsApp manual:</strong> recupera horas médicas semanales y documenta cada pedido en el historial.
+            </div>
+          </article>
+
+          <article class="editorial-card">
+            <span class="card-index">03 / INDEPENDENCIA REAL</span>
+            <h3>Tu marca, tus datos y cero peajes</h3>
+            <p>
+              Tus pacientes no ven médicos competidores alrededor ni pagan un cargo de gestión por reservar con vos. Las señas por Mercado Pago entran 100% directo a tu cuenta y podés exportar tu base cuando quieras.
+            </p>
+            <div class="card-vs">
+              <strong>Frente a DrApp / Crontu / Doctoralia:</strong> sin ataduras anuales, sin subas por agenda sorpresa y soporte humano en CABA.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo Interactiva -->
+    <section id="demo-interactiva" class="section">
+      <div class="container demo-layout">
+        <div>
+          <div class="section-head" style="margin-bottom: 24px;">
+            <span class="eyebrow">Probalo acá mismo</span>
+            <h2 class="section-title">Así filtra y ordena Clino antes de molestar a recepción.</h2>
+            <p class="section-desc">
+              Cambiá de profesional o elegí una prepaga con restricción en el simulador para ver cómo actúa el portal en tiempo real.
+            </p>
+          </div>
+
+          <div class="demo-notes">
+            <div class="demo-note-item">
+              <h4>Ingreso sin contraseñas imposibles</h4>
+              <p>Pensado también para pacientes mayores: validación rápida por DNI o WhatsApp, sin rebotar por claves olvidadas.</p>
+            </div>
+            <div class="demo-note-item">
+              <h4>Recordatorio interactivo 24 hs antes</h4>
+              <p>El paciente confirma o libera el turno desde WhatsApp en un toque y el lugar se ofrece automático a lista de espera.</p>
+            </div>
+            <div class="demo-note-item">
+              <h4>Cumplimiento legal argentino</h4>
+              <p>Arquitectura alineada con Ley 26.529 (evoluciones inmutables con auditoría), Ley 25.326 de datos personales y recetario digital.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-shell" role="region" aria-label="Simulador interactivo del portal de pacientes Clino">
+          <div class="demo-shell-bar">
+            <span class="demo-url">turnos.tuconsultorio.com.ar</span>
+            <span class="status-chip">Portal Propio</span>
+          </div>
+
+          <div class="demo-tabs" role="tablist" aria-label="Flujos del portal">
+            <button id="tabBtnTurno" type="button" role="tab" aria-selected="true" class="demo-tab-btn is-active">Sacar turno</button>
+            <button id="tabBtnReceta" type="button" role="tab" aria-selected="false" class="demo-tab-btn">Pedir receta</button>
+            <button id="tabBtnEstudio" type="button" role="tab" aria-selected="false" class="demo-tab-btn">Enviar estudios</button>
+          </div>
+
+          <div class="demo-body">
+            <!-- Tab Turno -->
+            <div id="paneTurno" class="demo-pane is-active" role="tabpanel">
+              <div class="field-group">
+                <label for="demoProfessional" class="field-label">1. Elegí profesional y modalidad de agenda</label>
+                <select id="demoProfessional" class="field-control">
+                  <option value="clinica">Clínica Médica — Abre días 1 y 15 a las 11 hs</option>
+                  <option value="gineco">Ginecología — Control / PAP / HPV</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="demoCoverage" class="field-label">2. Seleccioná tu obra social o prepaga</label>
+                <select id="demoCoverage" class="field-control">
+                  <option value="osde210">OSDE — Planes 210 / 310 / 410</option>
+                  <option value="galeno_primera">Galeno — Paciente por primera vez</option>
+                  <option value="galeno_habitual">Galeno — Paciente ya atendido</option>
+                  <option value="pasteur">Obra Social Luis Pasteur (Plan M / S)</option>
+                  <option value="particular">Particular (Sin cobertura)</option>
+                </select>
+              </div>
+
+              <div id="demoRuleResult" class="rule-result is-allowed" aria-live="polite">
+                <!-- Completado por app.js -->
+              </div>
+            </div>
+
+            <!-- Tab Receta -->
+            <div id="paneReceta" class="demo-pane" role="tabpanel">
+              <p class="rule-copy" style="margin-bottom: 14px; color: var(--ink-muted);">
+                El paciente pide su medicación habitual sin escribirle al celular personal del médico. La bandeja separa lo administrativo de la agenda del día.
+              </p>
+              <div class="async-list">
+                <div class="async-row">
+                  <div>
+                    <strong>Levotiroxina 50 mcg</strong>
+                    <div style="font-size: 0.78rem; color: var(--ink-muted);">Paciente habitual · OSDE 310 · DNI verificado</div>
+                  </div>
+                  <span id="recetaStatusChip" class="status-chip is-pending">Pendiente de firma</span>
+                </div>
+                <div class="async-row">
+                  <div>
+                    <strong>Receta Electrónica Ley 27.553</strong>
+                    <div style="font-size: 0.78rem; color: var(--ink-muted);">Integrada a recetario válido en farmacias (CUIR)</div>
+                  </div>
+                  <button id="btnSimReceta" type="button" class="slot-btn">Simular firma</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab Estudios -->
+            <div id="paneEstudio" class="demo-pane" role="tabpanel">
+              <p class="rule-copy" style="margin-bottom: 14px; color: var(--ink-muted);">
+                Adiós a capturas borrosas perdidas en chats. Los PDFs entran directo a la ficha del paciente con aviso ordenado a secretaría.
+              </p>
+              <div class="async-list">
+                <div class="async-row">
+                  <div>
+                    <strong>Perfil_Hormonal_Nov.pdf</strong>
+                    <div style="font-size: 0.78rem; color: var(--ink-muted);">Subido desde el portal · 2,1 MB</div>
+                  </div>
+                  <span class="status-chip">Adjunto en ficha</span>
+                </div>
+                <div class="async-row">
+                  <div>
+                    <strong>¿Requiere devolución breve?</strong>
+                    <div style="font-size: 0.78rem; color: var(--ink-muted);">Habilita cobro de consulta virtual directa por Mercado Pago</div>
+                  </div>
+                  <span class="status-chip">0% comisión</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calculadora ROI -->
+    <section id="calculadora" class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Números reales en Argentina</span>
+          <h2 class="section-title">Calculá cuánto ausentismo y horas de WhatsApp recuperás por mes.</h2>
+          <p class="section-desc">
+            En Buenos Aires el ausentismo promedio ambulatorio ronda el 22,7% (dato Hospital Italiano BA). Los recordatorios interactivos + lista de espera reducen esas ausencias alrededor de un 34%.
+          </p>
+        </div>
+
+        <div class="calc-panel">
+          <div class="calc-grid">
+            <div class="slider-list">
+              <div>
+                <div class="slider-header">
+                  <label for="calcDocs">Profesionales en tu consultorio o centro</label>
+                  <span id="calcDocsVal" class="slider-val">3 profesionales</span>
+                </div>
+                <input id="calcDocs" type="range" min="1" max="20" step="1" value="3" />
+              </div>
+
+              <div>
+                <div class="slider-header">
+                  <label for="calcAppts">Turnos mensuales promedio por profesional</label>
+                  <span id="calcApptsVal" class="slider-val">140 turnos/mes</span>
+                </div>
+                <input id="calcAppts" type="range" min="40" max="300" step="10" value="140" />
+              </div>
+
+              <div>
+                <div class="slider-header">
+                  <label for="calcFee">Valor promedio consulta (prepaga o particular)</label>
+                  <span id="calcFeeVal" class="slider-val">ARS 42.000</span>
+                </div>
+                <input id="calcFee" type="range" min="20000" max="90000" step="2000" value="42000" />
+              </div>
+
+              <div>
+                <div class="slider-header">
+                  <label for="calcNoShow">Ausentismo actual estimado (%)</label>
+                  <span id="calcNoShowVal" class="slider-val">22%</span>
+                </div>
+                <input id="calcNoShow" type="range" min="8" max="35" step="1" value="22" />
+              </div>
+
+              <div>
+                <div class="slider-header">
+                  <label for="calcWa">Chats semanales por turnos, recetas y estudios</label>
+                  <span id="calcWaVal" class="slider-val">180 chats/sem</span>
+                </div>
+                <input id="calcWa" type="range" min="20" max="600" step="20" value="180" />
+              </div>
+            </div>
+
+            <div class="calc-results">
+              <div class="metric-box is-highlight">
+                <div class="metric-label">Turnos recuperados por mes</div>
+                <div id="resRecoveredAppts" class="metric-value">+31 turnos</div>
+                <div id="resLostAppts" class="metric-sub">De 92 ausencias estimadas hoy</div>
+              </div>
+
+              <div class="metric-box is-highlight">
+                <div class="metric-label">Ingresos recuperados al mes</div>
+                <div id="resRecoveredArs" class="metric-value">ARS 1.302.000</div>
+                <div class="metric-sub">Sin agregar horas de consultorio</div>
+              </div>
+
+              <div class="metric-box">
+                <div class="metric-label">Tiempo operativo ahorrado</div>
+                <div id="resSavedHours" class="metric-value">24 hs/mes</div>
+                <div class="metric-sub">En recepción y chats fuera de hora</div>
+              </div>
+
+              <div class="metric-box">
+                <div class="metric-label">Plan Fundador sugerido</div>
+                <div id="resRecommendedPlan" class="metric-value" style="font-size: 1.1rem;">Policonsultorio</div>
+                <div id="resPayback" class="metric-sub">Se paga 20,2x solo cada mes</div>
+              </div>
+
+              <div class="metric-box is-wide">
+                <div class="metric-label">Comparativa honesta frente a software por agenda</div>
+                <div id="resVsDrapp" style="font-size: 0.88rem; color: var(--ink);">
+                  En DrApp Pro pagarías aprox. ARS 123.417/mes (IVA incl.) + WhatsApp automático aparte, y Crontu cobra cargo de gestión a tus pacientes.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programa Consultorios Fundadores -->
+    <section id="fundadores" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Edición Limitada — Primeros 15 Consultorios de CABA</span>
+          <h2 class="section-title">Programa Consultorios Fundadores: 60 días gratis y migración llave en mano.</h2>
+          <p class="section-desc">
+            No te pedimos tarjeta para arrancar ni te atamos por un año. Probás Clino con tus pacientes reales y recién pagás si ves resultados concretos en tu agenda.
+          </p>
+        </div>
+
+        <div class="founders-grid">
+          <div>
+            <div class="offer-tiers">
+              <div class="tier-box">
+                <div class="tier-name">Consultorio Individual</div>
+                <div class="tier-strike">Lista: ARS 29.900 / mes</div>
+                <div class="tier-price tabular">ARS 14.950 <span style="font-size: 0.85rem; font-weight: 500; color: var(--ink-muted);">/mes</span></div>
+                <p class="tier-note">50% OFF congelado tras 60–90 días gratis. Para 1 a 2 profesionales. IVA incluido.</p>
+              </div>
+
+              <div class="tier-box is-featured">
+                <div class="tier-name">Policonsultorio (3–10 prof.)</div>
+                <div class="tier-strike">Lista: ARS 129.000 / mes</div>
+                <div class="tier-price tabular">ARS 64.500 <span style="font-size: 0.85rem; font-weight: 500; color: var(--ink-muted);">/mes</span></div>
+                <p class="tier-note">50% OFF congelado tras piloto gratuito. Multi-agenda, secretaría, caja y dominio propio.</p>
+              </div>
+            </div>
+
+            <div class="founder-terms">
+              <h3>Qué incluye el programa (y qué te pedimos a cambio)</h3>
+              <ul class="clean-list">
+                <li><strong>60 a 90 días bonificados al 100%:</strong> usalo con turnos reales antes de abonar un peso.</li>
+                <li><strong>Configuración hecha por nosotros en 48 hs:</strong> cargamos tus horarios, obras sociales y base de pacientes (CSV/DrApp).</li>
+                <li><strong>50% de descuento congelado de por vida</strong> respecto al precio de lista en pesos si decidís seguir.</li>
+                <li><strong>Tu único compromiso:</strong> migrar al menos una agenda real, darnos 15 minutos de feedback cada 15 días y, si te ahorra horas reales al mes de uso, presentarnos a 2 colegas.</li>
+                <li><strong>Garantía de salida:</strong> si al terminar la prueba no te sirve, te descargás toda tu base en Excel sin costo.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h3>Postulá tu consultorio o centro</h3>
+            <p class="form-card-sub">Completá estos datos y coordinamos por WhatsApp la carga inicial gratuita en 48 hs.</p>
+
+            <div id="founderFormError" class="form-error" role="alert"></div>
+
+            <form id="founderForm" novalidate>
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label for="fNombre" class="field-label">Tu nombre y apellido *</label>
+                  <input id="fNombre" type="text" class="field-control" placeholder="Ej: Dra. Laura Gómez" required />
+                </div>
+                <div class="field-group">
+                  <label for="fCentro" class="field-label">Consultorio o Centro *</label>
+                  <input id="fCentro" type="text" class="field-control" placeholder="Ej: Centro Médico Belgrano" required />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label for="fBarrio" class="field-label">Barrio / Ciudad *</label>
+                  <input id="fBarrio" type="text" class="field-control" placeholder="Ej: Palermo, CABA" required />
+                </div>
+                <div class="field-group">
+                  <label for="fProfesionales" class="field-label">Cantidad de profesionales</label>
+                  <select id="fProfesionales" class="field-control">
+                    <option value="1-2 profesionales">1 a 2 profesionales</option>
+                    <option value="3-8 profesionales" selected>3 a 8 profesionales</option>
+                    <option value="9-20 profesionales">9 a 20 profesionales</option>
+                    <option value="Más de 20 profesionales">Más de 20 profesionales</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label for="fEspecialidad" class="field-label">Especialidad principal *</label>
+                  <input id="fEspecialidad" type="text" class="field-control" placeholder="Ej: Ginecología / Policonsultorio" required />
+                </div>
+                <div class="field-group">
+                  <label for="fSistemaActual" class="field-label">¿Qué usan hoy?</label>
+                  <select id="fSistemaActual" class="field-control">
+                    <option value="WhatsApp manual / Excel">WhatsApp manual / Excel</option>
+                    <option value="DrApp / Crontu">DrApp / Crontu</option>
+                    <option value="Doctoralia">Doctoralia</option>
+                    <option value="iTurnos">iTurnos</option>
+                    <option value="Otro sistema">Otro sistema</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">
+                Solicitar lugar como Fundador por WhatsApp
+              </button>
+            </form>
+
+            <div id="founderFormSuccess" class="form-success" aria-live="polite">
+              <strong>¡Solicitud preparada!</strong> Si no se abrió WhatsApp automáticamente, podés copiar el mensaje armado o enviarlo por correo con un clic:
+              <p id="founderPreviewText" style="margin: 10px 0 0; font-size: 0.81rem; color: var(--ink-muted); white-space: pre-line;"></p>
+              <div class="success-actions">
+                <button id="btnCopyWaMessage" type="button" class="btn btn-primary btn-sm">Copiar mensaje para WhatsApp</button>
+                <a id="btnEmailFallback" href="mailto:hola@clino.com.ar" class="btn btn-secondary btn-sm">Enviar por Email</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="preguntas" class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2 class="section-title">Respuestas directas, sin letra chica.</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>Mis pacientes son mayores y se traban con contraseñas. ¿Cómo reservan?</span>
+              <span class="faq-icon">−</span>
+            </button>
+            <div class="faq-panel">
+              El portal está pensado para evitar fricción: el paciente se identifica rápido con su DNI o WhatsApp sin tener que acordarse contraseñas complejas. Y si alguien prefiere llamar por teléfono, tu secretaria carga el turno en 10 segundos sobre la misma agenda unificada.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Cómo funciona la receta electrónica con la Ley 27.553?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              Desde el mismo portal el paciente solicita la receta en una bandeja separada de WhatsApp, y el médico la emite mediante recetario electrónico habilitado con validez en farmacias y obras sociales (RCTA / recetario homologado), dejando trazabilidad ordenada en su ficha.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>No tengo tiempo para configurar horarios ni cargar mis pacientes de DrApp/Excel.</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              Durante el programa Consultorios Fundadores lo hacemos nosotros por vos sin costo: nos pasás tus grillas de horarios, reglas por prepaga y listado de pacientes (por ejemplo, exportación CSV de DrApp) y en 48 hs dejás todo operativo.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Van a mostrar otros médicos de la competencia dentro de mi portal?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              Jamás. Tu portal es exclusivamente de tu consultorio o centro médico y tus pacientes solo ven a tus profesionales. Opcionalmente, en el futuro podrás activar derivaciones privadas únicamente hacia colegas de tu confianza de otras especialidades.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Qué pasa con los recordatorios por WhatsApp? ¿Tienen costo aparte?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              Los recordatorios por correo electrónico (72 hs antes) son gratuitos e ilimitados en todos los planes. Para WhatsApp interactivo (24 hs antes con confirmación o cancelación en un toque), podés sumar paquetes opcionales al costo transparente sin recargos ocultos según tu volumen real de turnos.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿De quién son los datos de los pacientes y qué pasa si dejo de usar Clino?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">
+              Los datos son 100% tuyos y de tus pacientes conforme a la Ley 25.326 y Ley 26.529. Nunca vendemos ni compartimos tu base y podés exportarla completa en cualquier momento sin penalidades ni preavisos abusivos.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>clino</strong> · Software clínico y portal propio para Argentina.
+        <div style="margin-top: 4px; font-size: 0.78rem;">Diseñado bajo estándares de Ley 25.326 (Datos Personales), Ley 26.529 (Historia Clínica) y Ley 27.553 (Receta Digital).</div>
+      </div>
+      <div class="footer-links">
+        <a href="https://clino-app-khaki.vercel.app/" target="_blank" rel="noopener">Buscador Clino</a>
+        <a href="https://clino-app-khaki.vercel.app/ingresar" target="_blank" rel="noopener">Panel médico</a>
+        <a href="#diferencial">Por qué Clino</a>
+        <a href="#demo-interactiva">Demo</a>
+        <a href="#calculadora">Calculadora ROI</a>
+        <a id="footerWaLink" href="#fundadores">Contacto WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

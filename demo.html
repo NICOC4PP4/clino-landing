@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal de Turnos Demo — Clino</title>
+  <meta name="description" content="Prototipo interactivo de portal propio para consultorios y policonsultorios en Argentina." />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .proto-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+    .proto-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .proto-clinic-id {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .proto-monogram {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--brand);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+    }
+    .proto-clinic-name {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .proto-clinic-meta {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .proto-main {
+      padding: 36px 0 64px;
+    }
+    .proto-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .proto-sidebar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .proto-pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .proto-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .proto-banner {
+      margin-top: 28px;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+    @media (max-width: 900px) {
+      .proto-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="proto-header">
+    <div class="container proto-header-row">
+      <div class="proto-clinic-id">
+        <div id="protoMonogram" class="proto-monogram">CM</div>
+        <div>
+          <h1 id="protoClinicName" class="proto-clinic-name">Centro Médico Ejemplo</h1>
+          <div id="protoClinicMeta" class="proto-clinic-meta">Belgrano, CABA · Turnos y gestiones online</div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span class="status-chip">Sin cargo de gestión</span>
+        <span id="protoSystemTag" class="proto-pill">Portal Propio Clino</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="proto-main">
+    <div class="container">
+      <div class="proto-grid">
+        <!-- Portal interactivo -->
+        <div class="demo-shell" role="region" aria-label="Portal de turnos personalizado">
+          <div class="demo-shell-bar">
+            <span id="protoUrlBar" class="demo-url">turnos.clino.com.ar/centro-ejemplo</span>
+            <span class="status-chip">En vivo</span>
+          </div>
+
+          <div class="demo-tabs" role="tablist">
+            <button id="protoTabTurno" type="button" class="demo-tab-btn is-active" data-demo="tab-turno">Sacar turno</button>
+            <button id="protoTabReceta" type="button" class="demo-tab-btn" data-demo="tab-receta">Pedir receta</button>
+            <button id="protoTabEstudio" type="button" class="demo-tab-btn" data-demo="tab-estudio">Enviar estudios</button>
+          </div>
+
+          <div class="demo-body">
+            <div id="protoPaneTurno" class="demo-pane is-active">
+              <div class="field-group">
+                <label for="protoSpecialty" class="field-label">1. Especialidad o servicio</label>
+                <select id="protoSpecialty" class="field-control" data-demo="specialty-select"></select>
+              </div>
+
+              <div class="field-group">
+                <label for="protoCoverage" class="field-label">2. Tu obra social, prepaga o modalidad</label>
+                <select id="protoCoverage" class="field-control" data-demo="coverage-select"></select>
+              </div>
+
+              <div id="protoResult" class="rule-result is-allowed" aria-live="polite"></div>
+            </div>
+
+            <div id="protoPaneReceta" class="demo-pane">
+              <p class="rule-copy" style="margin-bottom: 14px; color: var(--ink-muted);">
+                Solicitudes ordenadas de recetas crónicas (Ley 27.553) sin mezclarlas con el WhatsApp personal del equipo médico.
+              </p>
+              <div class="async-list">
+                <div class="async-row">
+                  <div>
+                    <strong>Solicitud de renovación de receta</strong>
+                    <div id="protoRecetaSub" style="font-size: 0.78rem; color: var(--ink-muted);">Validación automática por DNI y cobertura habitual</div>
+                  </div>
+                  <span class="status-chip">ReNaPDiS / RCTA</span>
+                </div>
+                <div class="async-row">
+                  <div>
+                    <strong>Respuesta al paciente</strong>
+                    <div style="font-size: 0.78rem; color: var(--ink-muted);">Envío directo por portal y aviso automático por WhatsApp</div>
+                  </div>
+                  <span class="status-chip">Sin llamadas</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="protoPaneEstudio" class="demo-pane">
+              <p class="rule-copy" style="margin-bottom: 14px; color: var(--ink-muted);">
+                Los pacientes suben PDFs de laboratorio o imágenes directo a su ficha clínica, sin saturar la línea de recepción.
+              </p>
+              <div class="async-list">
+                <div class="async-row">
+                  <div>
+                    <strong>Estudios_Laboratorio.pdf</strong>
+                    <div style="font-size: 0.78rem; color: var(--ink-muted);">Indexado seguro bajo Ley 26.529</div>
+                  </div>
+                  <span class="status-chip">Listo para revisión</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Información del centro -->
+        <aside style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="proto-sidebar-card">
+            <span class="eyebrow" style="margin-bottom: 6px;">Especialidades configuradas</span>
+            <div id="protoSpecialtiesList" class="proto-pill-list"></div>
+          </div>
+
+          <div class="proto-sidebar-card">
+            <span class="eyebrow" style="margin-bottom: 6px;">Coberturas aceptadas</span>
+            <div id="protoInsurersList" class="proto-pill-list"></div>
+            <p style="margin: 12px 0 0; font-size: 0.81rem; color: var(--ink-muted);">
+              Cada profesional puede restringir planes puntuales o primera vez (ej. Galeno habitual únicamente) y cobrar señas por Mercado Pago directo.
+            </p>
+          </div>
+
+          <div class="proto-sidebar-card">
+            <span class="eyebrow" style="margin-bottom: 6px;">Dirección en CABA</span>
+            <div id="protoAddressBox" style="font-size: 0.9rem; font-weight: 600;">Belgrano, CABA</div>
+            <div style="font-size: 0.8rem; color: var(--ink-muted); margin-top: 4px;">
+              Recordatorios automáticos Email (72 hs) + WhatsApp interactivo (24 hs) para bajar ausencias un 34%.
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="proto-banner">
+        <div>
+          <strong>Demo interactiva armada con Clino</strong> · Sin peajes para tus pacientes ni contratos anuales en dólares.
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="https://clino-app-khaki.vercel.app/c/consultorio-colegiales" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Ver portal real completo</a>
+          <a href="https://clino-app-khaki.vercel.app/alta" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Activar en mi consultorio (60 días gratis)</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const clinicName = params.get("name") || "Centro Médico Belgrano";
+      const barrio = params.get("barrio") || "Belgrano";
+      const address = params.get("address") || "Belgrano, CABA";
+      const currentSystem = params.get("system") || "WhatsApp manual";
+      const rawSpecialties = (params.get("specialties") || "Clínica Médica,Ginecología,Pediatría")
+        .split(",")
+        .map(function (s) { return s.trim(); })
+        .filter(Boolean);
+      const rawInsurers = (params.get("insurers") || "OSDE,Swiss Medical,Particular")
+        .split(",")
+        .map(function (s) { return s.trim(); })
+        .filter(Boolean);
+
+      const words = clinicName.replace(/[^A-Za-zÀ-ÿ0-9\s]/g, " ").trim().split(/\s+/);
+      const initials = ((words[0] ? words[0][0] : "C") + (words[1] ? words[1][0] : "L")).toUpperCase();
+      const slug = clinicName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "centro";
+
+      document.title = clinicName + " — Turnos Online (Demo Clino)";
+      document.getElementById("protoMonogram").textContent = initials;
+      document.getElementById("protoClinicName").textContent = clinicName;
+      document.getElementById("protoClinicMeta").textContent = address + " · " + barrio + ", CABA";
+      document.getElementById("protoAddressBox").textContent = address + " (" + barrio + ", CABA)";
+      document.getElementById("protoUrlBar").textContent = "turnos.clino.com.ar/" + slug;
+      document.getElementById("protoSystemTag").textContent = "Reemplaza: " + currentSystem;
+
+      const specList = document.getElementById("protoSpecialtiesList");
+      const specSelect = document.getElementById("protoSpecialty");
+      rawSpecialties.forEach(function (sp) {
+        const pill = document.createElement("span");
+        pill.className = "proto-pill";
+        pill.textContent = sp;
+        specList.appendChild(pill);
+
+        const opt = document.createElement("option");
+        opt.value = sp;
+        opt.textContent = sp + " — Turno presencial";
+        specSelect.appendChild(opt);
+      });
+
+      const insList = document.getElementById("protoInsurersList");
+      const covSelect = document.getElementById("protoCoverage");
+      rawInsurers.forEach(function (ins) {
+        const pill = document.createElement("span");
+        pill.className = "proto-pill";
+        pill.textContent = ins;
+        insList.appendChild(pill);
+
+        const opt = document.createElement("option");
+        opt.value = ins;
+        opt.textContent = ins === "Particular" ? "Particular (Sin cobertura)" : ins + " — Plan habitual";
+        covSelect.appendChild(opt);
+      });
+
+      // Add explicit first-visit Galeno demo rule if not already present
+      const galenoOpt = document.createElement("option");
+      galenoOpt.value = "Galeno_primera_vez";
+      galenoOpt.textContent = "Galeno — Paciente por primera vez (Regla filtro)";
+      covSelect.appendChild(galenoOpt);
+
+      if (!rawInsurers.some(function (x) { return x.toLowerCase() === "particular"; })) {
+        const partOpt = document.createElement("option");
+        partOpt.value = "Particular";
+        partOpt.textContent = "Particular (Sin cobertura)";
+        covSelect.appendChild(partOpt);
+      }
+
+      const resultBox = document.getElementById("protoResult");
+      function renderRule() {
+        const spec = specSelect.value || "Clínica Médica";
+        const cov = covSelect.value || "OSDE";
+
+        if (cov === "Galeno_primera_vez") {
+          resultBox.className = "rule-result is-blocked";
+          resultBox.innerHTML =
+            '<div class="rule-status">Admisión filtrada automáticamente (Sin molestar a recepción)</div>' +
+            '<p class="rule-copy">En <strong>' + clinicName + '</strong> no se atienden primeras veces por Galeno en ' + spec + '. El paciente ve esta regla antes de reservar o puede elegir modalidad Particular.</p>';
+          return;
+        }
+
+        resultBox.className = "rule-result is-allowed";
+        const msg = cov === "Particular"
+          ? "Consulta Particular en " + spec + ". Permite seña por Mercado Pago directo al centro (0% comisión plataforma)."
+          : "Cobertura <strong>" + cov + "</strong> verificada para <strong>" + spec + "</strong>. Sin cargo de gestión al paciente.";
+        resultBox.innerHTML =
+          '<div class="rule-status">Turnos disponibles en ' + barrio + '</div>' +
+          '<p class="rule-copy">' + msg + '</p>' +
+          '<div class="slot-row">' +
+            '<button type="button" class="slot-btn" data-demo="slot-btn" data-slot="Mar 14:30 hs">Mar 14:30</button>' +
+            '<button type="button" class="slot-btn" data-demo="slot-btn" data-slot="Mié 15:40 hs">Mié 15:40</button>' +
+            '<button type="button" class="slot-btn" data-demo="slot-btn" data-slot="Jue 17:10 hs">Jue 17:10</button>' +
+          '</div>' +
+          '<div id="protoSlotAck"></div>';
+
+        const btns = resultBox.querySelectorAll(".slot-btn");
+        const ack = resultBox.querySelector("#protoSlotAck");
+        btns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            btns.forEach(function (x) { x.classList.remove("is-selected"); });
+            b.classList.add("is-selected");
+            ack.className = "slot-confirmation";
+            ack.innerHTML = "<strong>Turno pre-confirmado (" + b.getAttribute("data-slot") + "):</strong> recordatorio automático por WhatsApp 24 hs antes para confirmar o liberar a lista de espera.";
+          });
+        });
+      }
+
+      specSelect.addEventListener("change", renderRule);
+      covSelect.addEventListener("change", renderRule);
+      renderRule();
+
+      // Tabs
+      const tabs = [
+        { b: document.getElementById("protoTabTurno"), p: document.getElementById("protoPaneTurno") },
+        { b: document.getElementById("protoTabReceta"), p: document.getElementById("protoPaneReceta") },
+        { b: document.getElementById("protoTabEstudio"), p: document.getElementById("protoPaneEstudio") }
+      ];
+      tabs.forEach(function (t, idx) {
+        t.b.addEventListener("click", function () {
+          tabs.forEach(function (other, j) {
+            other.b.classList.toggle("is-active", j === idx);
+            other.p.classList.toggle("is-active", j === idx);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
