@@ -1,27 +1,21 @@
 # Clino — Landing B2B (Consultorios y Policonsultorios en Argentina)
 
-Landing page estática de alta conversión diseñada para **Cloudflare Pages Free** (costo **ARS 0**, uso comercial permitido, SSL automático y CDN global), sin build steps ni dependencias pesadas.
+Landing page estática de alta conversión desplegada gratis en **Vercel** (**`https://clino-landing.vercel.app`**, costo **ARS 0**, HTTPS automático y CDN global), sin build steps ni dependencias pesadas.
 
-## 1. Configuración rápida antes de publicar (1 minuto)
+## 1. Integración de leads (Programa Fundadores)
 
-Abrí [`app.js`](./app.js) y reemplazá en las primeras líneas tu número real de WhatsApp (formato internacional sin `+`, ej. `54911` + número sin 15) y tu email de contacto:
+El formulario `#founderForm` de [`index.html`](./index.html) envía los datos en vivo mediante `POST` JSON al backend de **`clino-app`**:
 
 ```js
-const CLINO_WHATSAPP_NUMBER = "5491100000000"; // Tu número real acá
-const CLINO_CONTACT_EMAIL = "hola@clino.com.ar";
+const CLINO_LEADS_API =
+  window.CLINO_LEADS_API || "https://clino-app-khaki.vercel.app/api/leads";
 ```
 
-## 2. Cómo publicar gratis en Cloudflare Pages (3 pasos)
+Las solicitudes se persisten en la tabla `founder_leads` de PostgreSQL (con protección honeypot anti-spam y CORS acotado a los orígenes permitidos).
 
-1. Entrá a [dash.cloudflare.com](https://dash.cloudflare.com/) -> **Workers & Pages** -> **Create** -> **Pages** -> **Connect to Git**.
-2. Seleccioná el repositorio **`NICOC4PP4/clino-landing`**.
-3. En la configuración de build usá exactamente:
-   - **Production branch:** `main`
-   - **Framework preset:** `None`
-   - **Build command:** *(dejar vacío)*
-   - **Build output directory:** `/` *(o `.`)*
+## 2. Desarrollo / preview local
 
-Al terminar (~20 segundos), tu landing queda online con HTTPS automático en **`https://clino-landing.pages.dev`** (o el nombre de proyecto que elijas en Cloudflare).
+Podés servir esta carpeta estática con cualquier servidor HTTP (`python3 -m http.server 8080`) o conectarla a Vercel / Cloudflare Pages (sin build command, output directory `.`).
 
 ## 3. Cuando quieras sumar tu dominio `.com.ar`
 

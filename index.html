@@ -434,11 +434,21 @@
 
           <div class="form-card">
             <h3>Postulá tu consultorio o centro</h3>
-            <p class="form-card-sub">Completá estos datos y coordinamos por WhatsApp la carga inicial gratuita en 48 hs.</p>
+            <p class="form-card-sub">Completá estos datos y guardamos tu lugar en el Programa Fundadores para coordinar el alta en 48 hs.</p>
 
             <div id="founderFormError" class="form-error" role="alert"></div>
 
             <form id="founderForm" novalidate>
+              <input
+                id="fWebsiteHp"
+                name="website_hp"
+                type="text"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+                style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0;"
+              />
+
               <div class="form-row-2">
                 <div class="field-group">
                   <label for="fNombre" class="field-label">Tu nombre y apellido *</label>
@@ -483,17 +493,28 @@
                 </div>
               </div>
 
-              <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">
-                Solicitar lugar como Fundador por WhatsApp
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label for="fWhatsapp" class="field-label">WhatsApp de contacto *</label>
+                  <input id="fWhatsapp" type="tel" class="field-control" placeholder="Ej: 11 5555-1234" />
+                </div>
+                <div class="field-group">
+                  <label for="fEmail" class="field-label">Email (opcional)</label>
+                  <input id="fEmail" type="email" class="field-control" placeholder="Ej: direccion@consultorio.com.ar" />
+                </div>
+              </div>
+
+              <button id="founderSubmitBtn" type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">
+                Postular mi consultorio (60 días gratis)
               </button>
             </form>
 
             <div id="founderFormSuccess" class="form-success" aria-live="polite">
-              <strong>¡Solicitud preparada!</strong> Si no se abrió WhatsApp automáticamente, podés copiar el mensaje armado o enviarlo por correo con un clic:
+              <strong>¡Solicitud registrada!</strong> Código de seguimiento: <code id="founderLeadCode" style="font-family: 'JetBrains Mono', monospace; font-weight: 600;">—</code>. Nos contactamos en menos de 24 hs hábiles para activar tu piloto.
               <p id="founderPreviewText" style="margin: 10px 0 0; font-size: 0.81rem; color: var(--ink-muted); white-space: pre-line;"></p>
               <div class="success-actions">
-                <button id="btnCopyWaMessage" type="button" class="btn btn-primary btn-sm">Copiar mensaje para WhatsApp</button>
-                <a id="btnEmailFallback" href="mailto:hola@clino.com.ar" class="btn btn-secondary btn-sm">Enviar por Email</a>
+                <button id="btnCopyWaMessage" type="button" class="btn btn-secondary btn-sm">Copiar resumen</button>
+                <a href="https://clino-app-khaki.vercel.app/alta" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Crear mi portal ahora (60 días gratis) →</a>
               </div>
             </div>
           </div>
@@ -586,7 +607,9 @@
         <a href="#diferencial">Por qué Clino</a>
         <a href="#demo-interactiva">Demo</a>
         <a href="#calculadora">Calculadora ROI</a>
-        <a id="footerWaLink" href="#fundadores">Contacto WhatsApp</a>
+        <a href="#fundadores">Postular mi consultorio</a>
+        <a href="https://clino-app-khaki.vercel.app/privacidad" target="_blank" rel="noopener">Privacidad</a>
+        <a href="https://clino-app-khaki.vercel.app/terminos" target="_blank" rel="noopener">Términos</a>
       </div>
     </div>
   </footer>

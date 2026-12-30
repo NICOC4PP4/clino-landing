@@ -1,19 +1,9 @@
-// Configurá acá tu número real de WhatsApp (código país + área + número, sin + ni espacios)
-// Ejemplo CABA: "5491112345678"
-const CLINO_WHATSAPP_NUMBER = "5491100000000";
-const CLINO_CONTACT_EMAIL = "hola@clino.com.ar";
+const CLINO_LEADS_API =
+  window.CLINO_LEADS_API || "https://clino-app-khaki.vercel.app/api/leads";
 
 function formatARS(value) {
   const rounded = Math.round(value);
   return "ARS " + rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-}
-
-function isRealWhatsAppConfigured() {
-  return CLINO_WHATSAPP_NUMBER && CLINO_WHATSAPP_NUMBER !== "5491100000000";
-}
-
-function buildWhatsAppUrl(text) {
-  return "https://wa.me/" + CLINO_WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
 }
 
 // 1. Menú móvil
@@ -223,27 +213,21 @@ function initROICalculator() {
   updateROI();
 }
 
-// 4. Formulario Programa Fundadores (100% Serverless: WhatsApp + Copiar + Email)
+// 4. Formulario Programa Fundadores (persistido en Postgres vía POST /api/leads)
 function initFounderForm() {
   const form = document.getElementById("founderForm");
   const errBox = document.getElementById("founderFormError");
   const okBox = document.getElementById("founderFormSuccess");
+  const codeEl = document.getElementById("founderLeadCode");
   const previewEl = document.getElementById("founderPreviewText");
   const copyBtn = document.getElementById("btnCopyWaMessage");
-  const emailBtn = document.getElementById("btnEmailFallback");
-  const footerWa = document.getElementById("footerWaLink");
-
-  if (footerWa && isRealWhatsAppConfigured()) {
-    footerWa.setAttribute("href", buildWhatsAppUrl("Hola! Vi la web de Clino y quiero consultar por el programa Consultorios Fundadores."));
-    footerWa.setAttribute("target", "_blank");
-    footerWa.setAttribute("rel", "noopener noreferrer");
-  }
+  const submitBtn = document.getElementById("founderSubmitBtn");
 
   if (!form) return;
 
   let lastGeneratedMessage = "";
 
-  form.addEventListener("submit", function (ev) {
+  form.addEventListener("submit", async function (ev) {
     ev.preventDefault();
     const nombre = (document.getElementById("fNombre").value || "").trim();
     const centro = (document.getElementById("fCentro").value || "").trim();
@@ -251,40 +235,81 @@ function initFounderForm() {
     const profs = document.getElementById("fProfesionales").value;
     const esp = (document.getElementById("fEspecialidad").value || "").trim();
     const actual = document.getElementById("fSistemaActual").value;
+    const waEl = document.getElementById("fWhatsapp");
+    const emailEl = document.getElementById("fEmail");
+    const hpEl = document.getElementById("fWebsiteHp");
+    const whatsapp = waEl ? (waEl.value || "").trim() : "";
+    const email = emailEl ? (emailEl.value || "").trim() : "";
+    const websiteHp = hpEl ? (hpEl.value || "").trim() : "";
 
-    if (!nombre || !centro || !barrio || !esp) {
+    const waDigits = whatsapp.replace(/\D/g, "");
+    const hasContact = waDigits.length >= 6 || (email.includes("@") && email.includes("."));
+
+    if (!nombre || !centro || !barrio || !esp || !hasContact) {
       if (errBox) {
-        errBox.textContent = "Completá tu nombre, el nombre del consultorio, barrio y especialidad para armar tu solicitud.";
+        errBox.textContent =
+          "Completá tu nombre, consultorio, barrio, especialidad y al menos un WhatsApp (mín. 6 dígitos) o email válido.";
         errBox.classList.add("is-visible");
       }
+      if (okBox) okBox.classList.remove("is-visible");
       return;
     }
 
     if (errBox) errBox.classList.remove("is-visible");
-
-    lastGeneratedMessage =
-      "Hola equipo de Clino! Quiero postularme al Programa Consultorios Fundadores (60 días bonificados + 50% OFF congelado).\n" +
-      "- Responsable: " + nombre + "\n" +
-      "- Consultorio/Centro: " + centro + "\n" +
-      "- Ubicación: " + barrio + "\n" +
-      "- Tamaño: " + profs + "\n" +
-      "- Especialidad: " + esp + "\n" +
-      "- Sistema actual: " + actual;
-
-    if (previewEl) previewEl.textContent = lastGeneratedMessage;
-    if (okBox) okBox.classList.add("is-visible");
-
-    if (emailBtn) {
-      emailBtn.setAttribute(
-        "href",
-        "mailto:" + CLINO_CONTACT_EMAIL +
-          "?subject=" + encodeURIComponent("Solicitud Consultorio Fundador — " + centro) +
-          "&body=" + encodeURIComponent(lastGeneratedMessage)
-      );
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Registrando solicitud...";
     }
 
-    if (isRealWhatsAppConfigured()) {
-      window.open(buildWhatsAppUrl(lastGeneratedMessage), "_blank", "noopener,noreferrer");
+    try {
+      const resp = await fetch(CLINO_LEADS_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contactName: nombre,
+          clinicName: centro,
+          barrio: barrio,
+          professionalsRange: profs,
+          specialty: esp,
+          currentSystem: actual,
+          contactWhatsapp: whatsapp,
+          contactEmail: email,
+          website_hp: websiteHp,
+          source: "clino-landing",
+        }),
+      });
+      const data = await resp.json().catch(function () { return {}; });
+      if (!resp.ok) {
+        throw new Error(data.error || "No pudimos registrar la solicitud en este momento.");
+      }
+
+      const leadId = data.id || "REGISTRADO";
+      lastGeneratedMessage =
+        "Solicitud Clino Fundadores (" + leadId + ")\n" +
+        "- Responsable: " + nombre + "\n" +
+        "- Consultorio/Centro: " + centro + "\n" +
+        "- Ubicación: " + barrio + "\n" +
+        "- Tamaño: " + profs + "\n" +
+        "- Especialidad: " + esp + "\n" +
+        "- Sistema actual: " + actual + "\n" +
+        "- Contacto: " + [whatsapp, email].filter(Boolean).join(" / ");
+
+      if (codeEl) codeEl.textContent = leadId;
+      if (previewEl) previewEl.textContent = lastGeneratedMessage;
+      if (okBox) okBox.classList.add("is-visible");
+      form.reset();
+    } catch (err) {
+      if (errBox) {
+        errBox.innerHTML =
+          (err && err.message ? err.message : "Error de conexión.") +
+          ' También podés crear tu portal directo en <a href="https://clino-app-khaki.vercel.app/alta" style="color:inherit;text-decoration:underline;font-weight:600;">clino-app-khaki.vercel.app/alta</a>.';
+        errBox.classList.add("is-visible");
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Postular mi consultorio (60 días gratis)";
+      }
     }
   });
 
@@ -293,9 +318,9 @@ function initFounderForm() {
       if (!lastGeneratedMessage) return;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(lastGeneratedMessage).then(function () {
-          copyBtn.textContent = "¡Mensaje copiado!";
+          copyBtn.textContent = "¡Resumen copiado!";
           setTimeout(function () {
-            copyBtn.textContent = "Copiar mensaje para WhatsApp";
+            copyBtn.textContent = "Copiar resumen";
           }, 2500);
         });
       }
