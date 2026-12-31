@@ -170,6 +170,46 @@
       </div>
     </section>
 
+    <section class="section" id="roiCalcOdonto" data-roi-vertical="odontologia">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Calculadora de odontología</span>
+          <h2 class="section-title">¿Cuánto facturás de menos por ausencias en turnos largos?</h2>
+        </div>
+        <div class="seo-toll-calc">
+          <div class="slider-list">
+            <div>
+              <div class="slider-header">
+                <label for="roiOdontoChairs">Sillones odontológicos activos</label>
+                <span id="roiOdontoChairsVal" class="slider-val">2 sillones</span>
+              </div>
+              <input id="roiOdontoChairs" type="range" min="1" max="12" step="1" value="2" />
+            </div>
+            <div>
+              <div class="slider-header">
+                <label for="roiOdontoNoShows">Ausencias o huecos sin avisar por semana</label>
+                <span id="roiOdontoNoShowsVal" class="slider-val">4 turnos perdidos/sem</span>
+              </div>
+              <input id="roiOdontoNoShows" type="range" min="1" max="25" step="1" value="4" />
+            </div>
+            <div>
+              <div class="slider-header">
+                <label for="roiOdontoRate">Valor promedio del turno o evaluación</label>
+                <span id="roiOdontoRateVal" class="slider-val">ARS 35.000</span>
+              </div>
+              <input id="roiOdontoRate" type="range" min="10000" max="120000" step="5000" value="35000" />
+            </div>
+          </div>
+          <div class="seo-toll-result">
+            <span class="seo-summary-label">Ingreso mensual recuperable (55% conservador)</span>
+            <div id="roiOdontoMonthlyOut" class="seo-toll-big">ARS 331.100</div>
+            <div id="roiOdontoYearlyOut" style="font-size: 0.88rem; color: #E4F1F0;">Impacto anual estimado (escenario conservador): ARS 3.973.200</div>
+            <div style="font-size: 0.78rem; color: #BCE2DF; margin-top: 4px;">Con seña particular directa (0% comisión Clino), enlace único <code>/turno/[token]</code> y recordatorios en calendario <code>.ics</code>.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-muted">
       <div class="container">
         <div class="section-head">
@@ -357,5 +397,6 @@
     </div>
   </footer>
   <script src="/lead-widget.js" defer></script>
+  <script src="/roi-calc.js" defer></script>
 </body>
 </html>

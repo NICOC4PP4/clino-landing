@@ -276,6 +276,7 @@ function initFounderForm() {
           contactEmail: email,
           website_hp: websiteHp,
           source: "clino-landing",
+          referredBy: getActiveReferral(),
         }),
       });
       const data = await resp.json().catch(function () { return {}; });
@@ -379,7 +380,40 @@ function initInstantPreview() {
   });
 }
 
+function getActiveReferral() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const raw = (params.get("ref") || "").trim().toLowerCase();
+    if (/^[a-z0-9][a-z0-9-]{1,39}$/.test(raw)) {
+      sessionStorage.setItem("clino_ref", raw);
+      return raw;
+    }
+    const stored = (sessionStorage.getItem("clino_ref") || "").trim().toLowerCase();
+    if (/^[a-z0-9][a-z0-9-]{1,39}$/.test(stored)) {
+      return stored;
+    }
+  } catch (_e) {
+    // sessionStorage unavailable
+  }
+  return "";
+}
+
+function decorateAltaLinks(ref) {
+  if (!ref) return;
+  document.querySelectorAll('a[href*="clino-app-khaki.vercel.app/alta"]').forEach(function (a) {
+    try {
+      const url = new URL(a.getAttribute("href"), window.location.origin);
+      url.searchParams.set("ref", ref);
+      a.setAttribute("href", url.toString());
+    } catch (_e) {
+      // ignore invalid URL
+    }
+  });
+}
+
 document.addEventListener("DOMContentLoaded", function () {
+  const activeRef = getActiveReferral();
+  decorateAltaLinks(activeRef);
   initMobileMenu();
   initDemoTabsAndRules();
   initROICalculator();

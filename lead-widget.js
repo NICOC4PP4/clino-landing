@@ -5,6 +5,36 @@
     return "ARS " + Math.round(val).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   }
 
+  function getActiveReferral() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var raw = (params.get("ref") || "").trim().toLowerCase();
+      if (/^[a-z0-9][a-z0-9-]{1,39}$/.test(raw)) {
+        sessionStorage.setItem("clino_ref", raw);
+        return raw;
+      }
+      var stored = (sessionStorage.getItem("clino_ref") || "").trim().toLowerCase();
+      if (/^[a-z0-9][a-z0-9-]{1,39}$/.test(stored)) {
+        return stored;
+      }
+    } catch (_e) {}
+    return "";
+  }
+
+  function decorateAltaLinks(ref) {
+    if (!ref) return;
+    document.querySelectorAll('a[href*="clino-app-khaki.vercel.app/alta"]').forEach(function (a) {
+      try {
+        var url = new URL(a.getAttribute("href"), window.location.origin);
+        url.searchParams.set("ref", ref);
+        a.setAttribute("href", url.toString());
+      } catch (_e) {}
+    });
+  }
+
+  var activeRef = getActiveReferral();
+  decorateAltaLinks(activeRef);
+
   // Mobile menu
   var menuBtn = document.getElementById("mobileMenuBtn");
   var menu = document.getElementById("mobileMenu");
@@ -106,7 +136,8 @@
           currentSystem: system,
           contactEmail: isEmail ? contactRaw : "",
           contactWhatsapp: isEmail ? "" : contactRaw,
-          source: form.getAttribute("data-source") || "clino-seo-page"
+          source: form.getAttribute("data-source") || "clino-seo-page",
+          referredBy: getActiveReferral()
         })
       });
       var data = await res.json().catch(function () { return {}; });

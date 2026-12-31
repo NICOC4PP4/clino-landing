@@ -170,6 +170,46 @@
       </div>
     </section>
 
+    <section class="section" id="roiCalcKinesio" data-roi-vertical="kinesiologia">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Calculadora de kinesiología</span>
+          <h2 class="section-title">¿Cuánto recuperás cubriendo cancelaciones de último momento?</h2>
+        </div>
+        <div class="seo-toll-calc">
+          <div class="slider-list">
+            <div>
+              <div class="slider-header">
+                <label for="roiKineBoxes">Boxes o camillas activas</label>
+                <span id="roiKineBoxesVal" class="slider-val">3 boxes</span>
+              </div>
+              <input id="roiKineBoxes" type="range" min="1" max="12" step="1" value="3" />
+            </div>
+            <div>
+              <div class="slider-header">
+                <label for="roiKineCancels">Cancelaciones de último momento por semana</label>
+                <span id="roiKineCancelsVal" class="slider-val">5 cancelaciones/sem</span>
+              </div>
+              <input id="roiKineCancels" type="range" min="1" max="30" step="1" value="5" />
+            </div>
+            <div>
+              <div class="slider-header">
+                <label for="roiKineRate">Valor promedio por sesión</label>
+                <span id="roiKineRateVal" class="slider-val">ARS 22.000</span>
+              </div>
+              <input id="roiKineRate" type="range" min="8000" max="80000" step="2000" value="22000" />
+            </div>
+          </div>
+          <div class="seo-toll-result">
+            <span class="seo-summary-label">Ingreso mensual recuperable (60% conservador)</span>
+            <div id="roiKineMonthlyOut" class="seo-toll-big">ARS 283.800</div>
+            <div id="roiKineYearlyOut" style="font-size: 0.88rem; color: #E4F1F0;">Impacto anual estimado recuperando huecos: ARS 3.405.600</div>
+            <div style="font-size: 0.78rem; color: #BCE2DF; margin-top: 4px;">Con lista de espera integrada y cancelación anticipada desde <code>/turno/[token]</code> para avisar al instante por WhatsApp.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-muted">
       <div class="container">
         <div class="section-head">
@@ -357,5 +397,6 @@
     </div>
   </footer>
   <script src="/lead-widget.js" defer></script>
+  <script src="/roi-calc.js" defer></script>
 </body>
 </html>

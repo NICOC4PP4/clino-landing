@@ -170,6 +170,46 @@
       </div>
     </section>
 
+    <section class="section" id="roiCalcCoworking" data-roi-vertical="coworking">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Calculadora de coworking médico</span>
+          <h2 class="section-title">¿Cuántas horas administrativas pierde tu recepción por mes?</h2>
+        </div>
+        <div class="seo-toll-calc">
+          <div class="slider-list">
+            <div>
+              <div class="slider-header">
+                <label for="roiCoworkProfs">Profesionales independientes en el espacio</label>
+                <span id="roiCoworkProfsVal" class="slider-val">8 profesionales</span>
+              </div>
+              <input id="roiCoworkProfs" type="range" min="2" max="40" step="1" value="8" />
+            </div>
+            <div>
+              <div class="slider-header">
+                <label for="roiCoworkHours">Horas semanales respondiendo turnos y reglas</label>
+                <span id="roiCoworkHoursVal" class="slider-val">12 hs/sem en mensajes y reglas</span>
+              </div>
+              <input id="roiCoworkHours" type="range" min="2" max="40" step="1" value="12" />
+            </div>
+            <div>
+              <div class="slider-header">
+                <label for="roiCoworkHourVal">Costo hora administrativa estimado</label>
+                <span id="roiCoworkHourValOut" class="slider-val">ARS 6.500 / hora</span>
+              </div>
+              <input id="roiCoworkHourVal" type="range" min="3000" max="20000" step="500" value="6500" />
+            </div>
+          </div>
+          <div class="seo-toll-result">
+            <span class="seo-summary-label">Ahorro operativo mensual estimado (60% tareas)</span>
+            <div id="roiCoworkMonthlyOut" class="seo-toll-big">ARS 201.240</div>
+            <div id="roiCoworkHoursSavedOut" style="font-size: 0.92rem; font-weight: 600; color: #FFFFFF;">≈ 31 hs administrativas liberadas por mes</div>
+            <div id="roiCoworkYearlyOut" style="font-size: 0.85rem; color: #E4F1F0;">Ahorro operativo anual estimado: ARS 2.414.880</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-muted">
       <div class="container">
         <div class="section-head">
@@ -357,5 +397,6 @@
     </div>
   </footer>
   <script src="/lead-widget.js" defer></script>
+  <script src="/roi-calc.js" defer></script>
 </body>
 </html>
