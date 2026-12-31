@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turnero multi-profesional para coworking médico | Clino</title>
+  <meta name="description" content="Ofrecé un portal de turnos propio como diferencial para los profesionales que alquilan consultorios por hora o módulo en tu espacio. Multi-agenda, seña directa 0% y cero cargo al paciente." />
+  <link rel="canonical" href="https://clino-landing.vercel.app/coworking-medico" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="Clino" />
+  <meta property="og:url" content="https://clino-landing.vercel.app/coworking-medico" />
+  <meta property="og:title" content="Turnero multi-profesional para coworking médico | Clino" />
+  <meta property="og:description" content="Ofrecé un portal de turnos propio como diferencial para los profesionales que alquilan consultorios por hora o módulo en tu espacio. Multi-agenda, seña directa 0% y cero cargo al paciente." />
+  <meta property="og:image" content="https://clino-landing.vercel.app/assets/hero-clinic.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Turnero multi-profesional para coworking médico | Clino" />
+  <meta name="twitter:description" content="Ofrecé un portal de turnos propio como diferencial para los profesionales que alquilan consultorios por hora o módulo en tu espacio. Multi-agenda, seña directa 0% y cero cargo al paciente." />
+  <meta name="twitter:image" content="https://clino-landing.vercel.app/assets/hero-clinic.png" />
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/seo-page.css" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://clino-landing.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Coworking médico multi-agenda",
+          "item": "https://clino-landing.vercel.app/coworking-medico"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Clino",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "es-AR",
+      "url": "https://clino-landing.vercel.app/coworking-medico",
+      "description": "Ofrecé un portal de turnos propio como diferencial para los profesionales que alquilan consultorios por hora o módulo en tu espacio. Multi-agenda, seña directa 0% y cero cargo al paciente.",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "ARS",
+        "price": "19500",
+        "description": "Piloto Consultorios Fundadores: 60 días bonificados sin tarjeta; luego 50% OFF congelado."
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cada profesional puede tener sus propias obras sociales y horarios?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Las reglas de cobertura, aranceles particulares, duración del turno y días de atención se configuran de forma independiente por profesional."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué pasa si un profesional deja de alquilar en el espacio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El administrador lo desactiva en un clic desde el panel y puede exportar su padrón en CSV sin afectar al resto de las agendas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿La secretaría puede ver las historias clínicas de los profesionales?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. El rol reception tiene acceso operativo a agenda y bandeja, pero recibe bloqueo estricto (HTTP 403) en historia clínica y exportación masiva."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-link" aria-label="Inicio de Clino">
+        <img src="/assets/favicon.svg" alt="" class="brand-mark" width="30" height="30" />
+        <span>clino</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="/" class="nav-link">Inicio</a>
+        <a href="/#soluciones" class="nav-link">Soluciones</a>
+        <a href="/#calculadora" class="nav-link">Calculadora ROI</a>
+        <a href="#activar" class="nav-link">Piloto 60d</a>
+      </nav>
+      <div class="header-actions">
+        <a href="https://clino-app-khaki.vercel.app/ingresar" class="btn btn-secondary btn-sm header-cta-desktop" target="_blank" rel="noopener">Ingresar</a>
+        <a href="https://clino-app-khaki.vercel.app/alta" class="btn btn-primary btn-sm header-cta-desktop" target="_blank" rel="noopener">Alta 60 días gratis</a>
+        <button id="mobileMenuBtn" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobileMenu" class="mobile-menu" aria-label="Navegación móvil">
+      <a href="/" class="nav-link">Inicio</a>
+      <a href="/#soluciones" class="nav-link">Soluciones</a>
+      <a href="#activar" class="nav-link">Piloto 60 días</a>
+      <a href="https://clino-app-khaki.vercel.app/alta" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Alta 60 días gratis</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="seo-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Ruta de navegación">
+          <a href="/">Inicio</a>
+          <span aria-hidden="true">›</span>
+          <span>Coworking médico multi-agenda</span>
+        </nav>
+
+        <div class="seo-hero-grid">
+          <div>
+            <span class="eyebrow">Canales 1→N · Alquiler de consultorios en CABA</span>
+            <h1 class="seo-hero-title">Un portal de turnos propio para cada profesional <span class="serif-em">que alquila en tu espacio.</span></h1>
+            <p class="seo-hero-lead">Diferenciá tu coworking médico o alquiler de consultorios por hora con una herramienta concreta: cada profesional tiene su agenda, sus prepagas, su seña directa y su link sin clave, mientras vos administrás el equipo desde un solo panel.</p>
+            <div class="hero-cta-group">
+              <a href="https://clino-app-khaki.vercel.app/alta" class="btn btn-primary" target="_blank" rel="noopener">Probar 60 días gratis (sin tarjeta)</a>
+              <a href="https://clino-app-khaki.vercel.app/c/consultorios-vip-palermo" class="btn btn-secondary" target="_blank" rel="noopener">Ver muestra coworking en vivo →</a>
+            </div>
+            <div class="seo-trust-list">
+            <span class="seo-trust-pill">✓ Multi-agenda independiente</span>
+            <span class="seo-trust-pill">✓ 0% peaje al paciente</span>
+            <span class="seo-trust-pill">✓ Alta en 48 hs</span>
+            <span class="seo-trust-pill">✓ Diferencial comercial</span>
+            </div>
+          </div>
+
+          <aside class="seo-summary-card">
+            <span class="seo-summary-label">En producción hoy · Argentina</span>
+            <h2>Ventaja competitiva para llenar módulos y fidelizar profesionales</h2>
+            <ul class="seo-summary-list">
+            <li>Alta y baja de profesionales en segundos desde el panel admin.</li>
+            <li>Cada profesional conserva sus prepagas, horarios, arancel y seña directa.</li>
+            <li>La secretaría deja de reacomodar turnos cancelados uno por uno.</li>
+            <li>Exportación CSV aislada y cero cargo para los pacientes.</li>
+            </ul>
+            <a href="#activar" class="btn btn-accent btn-sm" style="width: 100%;">Pedir puesta en marcha en 48 hs</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Comparativa directa</span>
+          <h2 class="section-title">Qué cambia en el día a día de tu consultorio.</h2>
+        </div>
+        <div class="seo-table-wrap">
+          <table class="seo-table">
+            <thead>
+              <tr><th>Necesidad del espacio</th><th>Cómo opera Clino</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Varios profesionales independientes bajo un mismo techo</td><td class="col-clino">Cada uno tiene su propio link directo (/c/tu-espacio?doctorId=...) y reglas de cobertura personalizadas.</td></tr>
+            <tr><td>Secretaría saturada con cancelaciones y reprogramaciones</td><td class="col-clino">Los pacientes cancelan o reprograman desde /turno/[token] liberando el horario al instante.</td></tr>
+            <tr><td>Confidencialidad de historias clínicas</td><td class="col-clino">Rol reception bloqueado en evoluciones clínicas y usuarios (HTTP 403) para proteger la privacidad médica.</td></tr>
+            <tr><td>Diferencial frente a otros alquileres por hora</td><td class="col-clino">Sumás turnero profesional incluido como beneficio para quienes alquilan módulos fijos u horarios.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="seo-note-callout">Pensado para espacios de alquiler de consultorios médicos, psicológicos y de wellness en Palermo, Belgrano, Caballito y Recoleta.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="seo-grid-3">
+          <article class="seo-card">
+            <span class="seo-card-kicker">01 / ADMINISTRACIÓN</span>
+            <h3>Sumá o desactivá profesionales sin soporte</h3>
+            <p>Desde /panel el administrador agrega especialistas, ajusta franjas semanales, bloquea feriados y gestiona roles en minutos.</p>
+          </article>
+          <article class="seo-card">
+            <span class="seo-card-kicker">02 / INDEPENDENCIA</span>
+            <h3>Seña directa 0% comisión</h3>
+            <p>Cada profesional decide si solicita seña en consultas particulares (psicología, dermatología, nutrición, estética) sin que Clino retenga nada.</p>
+          </article>
+          <article class="seo-card">
+            <span class="seo-card-kicker">03 / PILOTO SIN RIESGO</span>
+            <h3>Probalo 60 días con tus profesionales</h3>
+            <p>Empezá con 2 o 3 profesionales que alquilan hoy en tu espacio. Cargamos sus grillas en 48 hs sin tarjeta ni permanencia.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="activar" class="section section-muted">
+      <div class="container seo-cta-split">
+        <div>
+          <span class="eyebrow">Piloto Consultorios Fundadores</span>
+          <h2 class="section-title">60 días bonificados, sin tarjeta y sin permanencia.</h2>
+          <p class="section-desc">Cargamos tu grilla, tus reglas de prepaga y tu CSV inicial en 48 hs hábiles. Si al Día 60 decidís continuar, congelás 50% OFF Fundadores por 6 a 12 meses.</p>
+          <div class="seo-pricing-strip">
+            <div class="seo-price-mini">
+              <span>Consultorio individual (1–2 prof.)</span>
+              <strong>ARS 19.500 / mes</strong>
+              <span>Lista ARS 39.000 · 50% OFF Fundadores</span>
+            </div>
+            <div class="seo-price-mini">
+              <span>Policonsultorio chico (3–10 prof.)</span>
+              <strong>ARS 44.500 / mes</strong>
+              <span>Lista ARS 89.000 · 50% OFF Fundadores</span>
+            </div>
+          </div>
+          <div class="seo-interlinks" style="margin-top: 18px;">
+          <a href="/historia-clinica-ley-26529" class="seo-pill-link">Privacidad y Ley 26.529</a>
+          <a href="/turnero-sin-comision" class="seo-pill-link">Por qué 0% peaje al paciente</a>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3>Pedí tu portal en 48 hs</h3>
+          <p class="form-card-sub">Dejanos tus datos y coordinamos la activación del piloto sin cargo.</p>
+          <div id="seoLeadError" class="form-error" role="alert" style="display:none;"></div>
+          <form id="seoLeadForm" data-source="seo-coworking-medico" novalidate>
+            <input id="slWebsiteHp" type="text" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" />
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="slNombre" class="field-label">Tu nombre *</label>
+                <input id="slNombre" type="text" class="field-control" placeholder="Ej: Dra. Ana Gómez" required />
+              </div>
+              <div class="field-group">
+                <label for="slCentro" class="field-label">Consultorio / Centro *</label>
+                <input id="slCentro" type="text" class="field-control" placeholder="Ej: Centro Médico Caballito" required />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="slBarrio" class="field-label">Barrio / Ciudad *</label>
+                <input id="slBarrio" type="text" class="field-control" placeholder="Ej: Belgrano, CABA" required />
+              </div>
+              <div class="field-group">
+                <label for="slEspecialidad" class="field-label">Especialidad principal *</label>
+                <input id="slEspecialidad" type="text" class="field-control" placeholder="Ej: Coworking médico / Alquiler por hora" required />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="slProfs" class="field-label">Profesionales</label>
+                <select id="slProfs" class="field-control">
+                  <option value="1-2 profesionales">1 a 2 profesionales</option>
+                  <option value="3-8 profesionales" selected>3 a 8 profesionales</option>
+                  <option value="9-20 profesionales">9 a 20 profesionales</option>
+                  <option value="Más de 20 profesionales">Más de 20 profesionales</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="slSistema" class="field-label">Sistema actual</label>
+                <input id="slSistema" type="text" class="field-control" value="WhatsApp / secretaría manual" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="slContacto" class="field-label">WhatsApp o email de contacto *</label>
+              <input id="slContacto" type="text" class="field-control" placeholder="11 5555-1234 o direccion@tucentro.com.ar" required />
+            </div>
+            <button id="seoLeadSubmit" type="submit" class="btn btn-primary" style="width:100%;">Activar piloto 60 días sin cargo</button>
+          </form>
+          <div id="seoLeadSuccess" class="form-success" style="display:none;margin-top:12px;" aria-live="polite">
+            <strong>¡Solicitud recibida!</strong> Código: <code id="seoLeadCode">—</code>. Te contactamos en menos de 24 hs hábiles.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2 class="section-title">Dudas concretas antes de arrancar.</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>¿Cada profesional puede tener sus propias obras sociales y horarios?</span>
+              <span class="faq-icon">−</span>
+            </button>
+            <div class="faq-panel">Sí. Las reglas de cobertura, aranceles particulares, duración del turno y días de atención se configuran de forma independiente por profesional.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Qué pasa si un profesional deja de alquilar en el espacio?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">El administrador lo desactiva en un clic desde el panel y puede exportar su padrón en CSV sin afectar al resto de las agendas.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿La secretaría puede ver las historias clínicas de los profesionales?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">No. El rol reception tiene acceso operativo a agenda y bandeja, pero recibe bloqueo estricto (HTTP 403) en historia clínica y exportación masiva.</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 28px;">
+          <h3 style="font-size: 0.96rem; margin: 0 0 8px;">Otras soluciones Clino en Argentina</h3>
+          <div class="seo-interlinks">
+            <a href="/" class="seo-pill-link">Inicio Clino</a>
+          <a href="/alternativa-drapp" class="seo-pill-link">Alternativa a DrApp</a>
+          <a href="/turnero-sin-comision" class="seo-pill-link">Turnero sin comisión</a>
+          <a href="/turnero-odontologia" class="seo-pill-link">Turnero odontología</a>
+          <a href="/turnero-kinesiologia" class="seo-pill-link">Turnero kinesiología</a>
+          <a href="/historia-clinica-ley-26529" class="seo-pill-link">HC Ley 26.529</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>clino</strong> · Portal propio y gestión ambulatoria en Argentina.
+        <div style="margin-top: 4px; font-size: 0.78rem;">Ley 25.326 (Datos Personales) · Ley 26.529 (Historia Clínica) · Ley 27.553 (Receta Digital).</div>
+      </div>
+      <div class="footer-links">
+        <a href="https://clino-app-khaki.vercel.app/" target="_blank" rel="noopener">Buscador Clino</a>
+        <a href="https://clino-app-khaki.vercel.app/alta" target="_blank" rel="noopener">Alta 60d</a>
+        <a href="https://clino-app-khaki.vercel.app/privacidad" target="_blank" rel="noopener">Privacidad</a>
+        <a href="https://clino-app-khaki.vercel.app/terminos" target="_blank" rel="noopener">Términos</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/lead-widget.js" defer></script>
+</body>
+</html>

@@ -111,7 +111,7 @@ function initDemoTabsAndRules() {
         if (feedback) {
           feedback.className = "slot-confirmation";
           feedback.innerHTML =
-            "<strong>Pre-reserva simulada (" + chosen.getAttribute("data-slot") + "):</strong> se enviaría confirmación por email y recordatorio interactivo por WhatsApp 24 hs antes.";
+            "<strong>Pre-reserva simulada (" + chosen.getAttribute("data-slot") + "):</strong> sin crear clave, 0% cargo al paciente y link único <code>/turno/[token]</code> para cancelar o reprogramar y liberar el horario al instante.";
         }
       });
     }
@@ -185,11 +185,11 @@ function initROICalculator() {
     const recoveredMoney = recoveredAppts * fee;
     const savedHours = Math.max(4, Math.round((waWeek * 4.3 * 0.7 * 2.2) / 60));
 
-    let planTitle = "Consultorio (" + formatARS(14950) + "/mes)";
-    let founderPrice = 14950;
+    let planTitle = "Consultorio (" + formatARS(19500) + "/mes)";
+    let founderPrice = 19500;
     if (docs >= 3) {
-      planTitle = "Policonsultorio (" + formatARS(64500) + "/mes)";
-      founderPrice = 64500;
+      planTitle = "Policonsultorio (" + formatARS(44500) + "/mes)";
+      founderPrice = 44500;
     }
 
     const payback = (recoveredMoney / founderPrice).toFixed(1).replace(".", ",");
@@ -203,7 +203,7 @@ function initROICalculator() {
     if (outPayback) outPayback.textContent = "Se paga " + payback + "x solo (con tarifa Fundador)";
     if (outVsDrapp) {
       outVsDrapp.textContent =
-        "En DrApp Pro pagarías aprox. " + formatARS(drappProCost) + "/mes (IVA incl.) + WhatsApp automático aparte, y Crontu cobra cargo de gestión a tus pacientes.";
+        "Con software cobrado por agenda pagarías aprox. " + formatARS(drappProCost) + "/mes (IVA incl., ref. mercado), y otras plataformas le cobran cargo de gestión a tus pacientes.";
     }
   }
 

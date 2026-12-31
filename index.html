@@ -4,17 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Clino — Tu consultorio online, tus reglas de prepagas y cero peajes</title>
-  <meta name="description" content="Portal propio de turnos, reglas reales de obras sociales y prepagas, bandeja separada de recetas y estudios, y recordatorios por WhatsApp para consultorios y policonsultorios en Argentina." />
+  <meta name="description" content="Portal propio de turnos sin usuario ni contraseña, reglas reales de obras sociales y prepagas, autogestión por link /turno/[token], bandeja de recetas y estudios, y 0% comisión en señas para consultorios en Argentina." />
+  <link rel="canonical" href="https://clino-landing.vercel.app/" />
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="Clino" />
+  <meta property="og:url" content="https://clino-landing.vercel.app/" />
   <meta property="og:title" content="Clino — Gestión clínica y portal propio para consultorios en Argentina" />
-  <meta property="og:description" content="Reemplazá DrApp, iTurnos y el caos de WhatsApp. Migración llave en mano en 48 hs y programa de Consultorios Fundadores sin costo inicial." />
-  <meta property="og:image" content="./assets/hero-clinic.png" />
+  <meta property="og:description" content="Reemplazá DrApp, iTurnos y el caos de WhatsApp. Migración llave en mano en 48 hs y Piloto Consultorios Fundadores de 60 días sin cargo ni tarjeta." />
+  <meta property="og:image" content="https://clino-landing.vercel.app/assets/hero-clinic.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Clino — Tu consultorio, tus reglas de prepagas y tus pacientes" />
-  <meta name="twitter:description" content="Turnos filtrados por plan exacto de prepaga, pedidos ordenados de recetas y estudios, y 0% comisión por Mercado Pago." />
+  <meta name="twitter:description" content="Turnos filtrados por plan exacto de prepaga, pedidos ordenados de recetas y estudios, y 0% comisión en señas directas." />
+  <meta name="twitter:image" content="https://clino-landing.vercel.app/assets/hero-clinic.png" />
 
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
 
@@ -24,23 +28,101 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./seo-page.css" />
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Clino",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Web",
-    "inLanguage": "es-AR",
-    "description": "Plataforma de gestión clínica y portal propio para consultorios médicos y policonsultorios en Argentina: turnos con reglas por plan de prepaga, bandeja de recetas y estudios, y recordatorios por WhatsApp.",
-    "offers": {
-      "@type": "Offer",
-      "priceCurrency": "ARS",
-      "price": "14950",
-      "description": "Programa Consultorios Fundadores: 60 a 90 días bonificados y 50% de descuento congelado."
-    }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://clino-landing.vercel.app/#organization",
+        "name": "Clino",
+        "url": "https://clino-landing.vercel.app/",
+        "logo": "https://clino-landing.vercel.app/assets/favicon.svg",
+        "areaServed": {
+          "@type": "Country",
+          "name": "Argentina"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://clino-landing.vercel.app/#website",
+        "url": "https://clino-landing.vercel.app/",
+        "name": "Clino",
+        "inLanguage": "es-AR",
+        "publisher": { "@id": "https://clino-landing.vercel.app/#organization" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Clino",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "es-AR",
+        "url": "https://clino-landing.vercel.app/",
+        "description": "Plataforma de gestión clínica y portal propio para consultorios médicos y policonsultorios en Argentina: turnos sin clave con reglas por plan de prepaga, autogestión /turno/[token], bandeja de recetas y estudios, e historia clínica Ley 26.529.",
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "ARS",
+          "price": "19500",
+          "description": "Programa Consultorios Fundadores: 60 días bonificados sin tarjeta y luego 50% OFF congelado (ARS 19.500/mes individual, ARS 44.500/mes policonsultorio chico)."
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Mis pacientes son mayores y se traban con contraseñas. ¿Cómo reservan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "El portal está pensado para evitar fricción: el paciente se identifica rápido con su DNI sin tener que recordar contraseñas. Y si alguien prefiere llamar por teléfono, tu secretaria carga el turno en segundos sobre la misma agenda unificada."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo funciona la receta electrónica con la Ley 27.553?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Desde el mismo portal el paciente solicita la receta en una bandeja separada de WhatsApp, y el médico la emite mediante recetario electrónico habilitado (RCTA / recetario homologado), dejando el link HTTPS al PDF y trazabilidad ordenada en su bandeja."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "No tengo tiempo para configurar horarios ni cargar mis pacientes de DrApp/Excel.",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Durante el programa Consultorios Fundadores lo hacemos nosotros por vos sin costo: nos pasás tus grillas de horarios, reglas por prepaga y listado de pacientes (por ejemplo, exportación CSV de DrApp) y en 48 hs dejás todo operativo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Van a mostrar otros médicos de la competencia dentro de mi portal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Jamás. Tu portal es exclusivamente de tu consultorio o centro médico y tus pacientes solo ven a tus profesionales. Tampoco se les cobra ningún cargo de gestión por reservar."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Los recordatorios automáticos por email o WhatsApp vienen activos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Desde el primer día el paciente recibe su link único de autogestión /turno/[token] para cancelar o reprogramar y liberar el horario al instante, más un enlace rápido a WhatsApp de recepción. El módulo de recordatorios automáticos por email 24h/48h es opcional y se activa cuando el centro conecta su dominio verificado."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿De quién son los datos de los pacientes y qué pasa si dejo de usar Clino?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Los datos son 100% tuyos y de tus pacientes conforme a la Ley 25.326 y Ley 26.529. Nunca vendemos ni compartimos tu base y podés exportarla completa en CSV UTF-8 (;) en cualquier momento sin penalidades."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -200,8 +282,8 @@
               <p>Pensado también para pacientes mayores: validación rápida por DNI o WhatsApp, sin rebotar por claves olvidadas.</p>
             </div>
             <div class="demo-note-item">
-              <h4>Recordatorio interactivo 24 hs antes</h4>
-              <p>El paciente confirma o libera el turno desde WhatsApp en un toque y el lugar se ofrece automático a lista de espera.</p>
+              <h4>Autogestión por link sin clave</h4>
+              <p>El paciente cancela o reprograma solo desde su enlace único <code>/turno/[token]</code> y el horario vuelve a quedar libre al instante.</p>
             </div>
             <div class="demo-note-item">
               <h4>Cumplimiento legal argentino</h4>
@@ -306,7 +388,7 @@
           <span class="eyebrow">Números reales en Argentina</span>
           <h2 class="section-title">Calculá cuánto ausentismo y horas de WhatsApp recuperás por mes.</h2>
           <p class="section-desc">
-            En Buenos Aires el ausentismo promedio ambulatorio ronda el 22,7% (dato Hospital Italiano BA). Los recordatorios interactivos + lista de espera reducen esas ausencias alrededor de un 34%.
+            En Buenos Aires el ausentismo promedio ambulatorio ronda el 22,7% (dato Hospital Italiano BA). Combinar seña particular directa (0% comisión) + autogestión por link <code>/turno/[token]</code> reduce ausencias y libera horas de recepción.
           </p>
         </div>
 
@@ -375,14 +457,14 @@
 
               <div class="metric-box">
                 <div class="metric-label">Plan Fundador sugerido</div>
-                <div id="resRecommendedPlan" class="metric-value" style="font-size: 1.1rem;">Policonsultorio</div>
-                <div id="resPayback" class="metric-sub">Se paga 20,2x solo cada mes</div>
+                <div id="resRecommendedPlan" class="metric-value" style="font-size: 1.1rem;">Policonsultorio (ARS 44.500/mes)</div>
+                <div id="resPayback" class="metric-sub">Se paga 29,3x solo cada mes</div>
               </div>
 
               <div class="metric-box is-wide">
                 <div class="metric-label">Comparativa honesta frente a software por agenda</div>
                 <div id="resVsDrapp" style="font-size: 0.88rem; color: var(--ink);">
-                  En DrApp Pro pagarías aprox. ARS 123.417/mes (IVA incl.) + WhatsApp automático aparte, y Crontu cobra cargo de gestión a tus pacientes.
+                  Con software cobrado por agenda pagarías aprox. ARS 123.417/mes (IVA incl., ref. mercado), y otras plataformas le cobran cargo de gestión a tus pacientes.
                 </div>
               </div>
             </div>
@@ -407,27 +489,27 @@
             <div class="offer-tiers">
               <div class="tier-box">
                 <div class="tier-name">Consultorio Individual</div>
-                <div class="tier-strike">Lista: ARS 29.900 / mes</div>
-                <div class="tier-price tabular">ARS 14.950 <span style="font-size: 0.85rem; font-weight: 500; color: var(--ink-muted);">/mes</span></div>
-                <p class="tier-note">50% OFF congelado tras 60–90 días gratis. Para 1 a 2 profesionales. IVA incluido.</p>
+                <div class="tier-strike">Lista: ARS 39.000 / mes</div>
+                <div class="tier-price tabular">ARS 19.500 <span style="font-size: 0.85rem; font-weight: 500; color: var(--ink-muted);">/mes</span></div>
+                <p class="tier-note">50% OFF congelado 6–12 meses tras 60 días gratis. Para 1 a 2 profesionales.</p>
               </div>
 
               <div class="tier-box is-featured">
-                <div class="tier-name">Policonsultorio (3–10 prof.)</div>
-                <div class="tier-strike">Lista: ARS 129.000 / mes</div>
-                <div class="tier-price tabular">ARS 64.500 <span style="font-size: 0.85rem; font-weight: 500; color: var(--ink-muted);">/mes</span></div>
-                <p class="tier-note">50% OFF congelado tras piloto gratuito. Multi-agenda, secretaría, caja y dominio propio.</p>
+                <div class="tier-name">Policonsultorio chico (3–10 prof.)</div>
+                <div class="tier-strike">Lista: ARS 89.000 / mes</div>
+                <div class="tier-price tabular">ARS 44.500 <span style="font-size: 0.85rem; font-weight: 500; color: var(--ink-muted);">/mes</span></div>
+                <p class="tier-note">50% OFF congelado 6–12 meses tras piloto gratuito. Multi-agenda, secretaría y roles estrictos.</p>
               </div>
             </div>
 
             <div class="founder-terms">
               <h3>Qué incluye el programa (y qué te pedimos a cambio)</h3>
               <ul class="clean-list">
-                <li><strong>60 a 90 días bonificados al 100%:</strong> usalo con turnos reales antes de abonar un peso.</li>
+                <li><strong>60 días bonificados al 100%:</strong> usalo con turnos reales antes de abonar un peso (sin tarjeta ni renovación automática).</li>
                 <li><strong>Configuración hecha por nosotros en 48 hs:</strong> cargamos tus horarios, obras sociales y base de pacientes (CSV/DrApp).</li>
-                <li><strong>50% de descuento congelado de por vida</strong> respecto al precio de lista en pesos si decidís seguir.</li>
-                <li><strong>Tu único compromiso:</strong> migrar al menos una agenda real, darnos 15 minutos de feedback cada 15 días y, si te ahorra horas reales al mes de uso, presentarnos a 2 colegas.</li>
-                <li><strong>Garantía de salida:</strong> si al terminar la prueba no te sirve, te descargás toda tu base en Excel sin costo.</li>
+                <li><strong>50% de descuento congelado por 6–12 meses</strong> respecto al precio de lista en pesos si decidís seguir.</li>
+                <li><strong>Tu único compromiso:</strong> probar con una agenda real y darnos 10 minutos de feedback en Día 14 y Día 30.</li>
+                <li><strong>Garantía de salida:</strong> si al terminar la prueba no te sirve, te descargás toda tu base en CSV (<code>;</code>) sin costo.</li>
               </ul>
             </div>
           </div>
@@ -573,11 +655,11 @@
 
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>¿Qué pasa con los recordatorios por WhatsApp? ¿Tienen costo aparte?</span>
+              <span>¿Los recordatorios automáticos por email o WhatsApp vienen activos?</span>
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-panel">
-              Los recordatorios por correo electrónico (72 hs antes) son gratuitos e ilimitados en todos los planes. Para WhatsApp interactivo (24 hs antes con confirmación o cancelación en un toque), podés sumar paquetes opcionales al costo transparente sin recargos ocultos según tu volumen real de turnos.
+              Desde el primer día el paciente recibe su link único de autogestión <code>/turno/[token]</code> para cancelar o reprogramar y liberar el horario al instante, más un enlace rápido a WhatsApp de recepción. El módulo de recordatorios automáticos por email 24h/48h es opcional y se activa cuando el centro conecta su dominio verificado.
             </div>
           </div>
 
@@ -587,9 +669,52 @@
               <span class="faq-icon">+</span>
             </button>
             <div class="faq-panel">
-              Los datos son 100% tuyos y de tus pacientes conforme a la Ley 25.326 y Ley 26.529. Nunca vendemos ni compartimos tu base y podés exportarla completa en cualquier momento sin penalidades ni preavisos abusivos.
+              Los datos son 100% tuyos y de tus pacientes conforme a la Ley 25.326 y Ley 26.529. Nunca vendemos ni compartimos tu base y podés exportarla completa en CSV UTF-8 (<code>;</code>) en cualquier momento sin penalidades.
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Soluciones por especialidad y comparativas (Hub SEO BOFU) -->
+    <section id="soluciones" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Guías y comparativas para consultorios en Argentina</span>
+          <h2 class="section-title">Encontrá la solución exacta para tu tipo de centro.</h2>
+        </div>
+
+        <div class="seo-hub-links">
+          <a href="/alternativa-drapp" class="seo-hub-link">
+            <strong>Alternativa a DrApp en Argentina →</strong>
+            <span>Migración CSV en 48 hs, exportación anti-lock-in (<code>;</code>), 0% peaje al paciente y precios en ARS.</span>
+          </a>
+          <a href="/turnero-sin-comision" class="seo-hub-link">
+            <strong>Turnero médico sin comisión →</strong>
+            <span>Calculá cuánto pagan de más tus pacientes por turno y cobrá seña particular directa (0% comisión).</span>
+          </a>
+          <a href="/turnero-odontologia" class="seo-hub-link">
+            <strong>Turnero para odontología →</strong>
+            <span>Liberación automática de sillón con <code>/turno/[token]</code>, reglas de prepaga y seña directa.</span>
+          </a>
+          <a href="/turnero-kinesiologia" class="seo-hub-link">
+            <strong>Turnos para kinesiología y rehab →</strong>
+            <span>Sesiones recurrentes ordenadas sin ida y vuelta por WhatsApp ni huecos vacíos.</span>
+          </a>
+          <a href="/coworking-medico" class="seo-hub-link">
+            <strong>Coworking médico multi-agenda →</strong>
+            <span>Un portal propio para cada profesional que alquila consultorio por hora o módulo en CABA.</span>
+          </a>
+          <a href="/historia-clinica-ley-26529" class="seo-hub-link">
+            <strong>Historia clínica Ley 26.529 →</strong>
+            <span>Evoluciones inmutables con cadena SHA-256, roles estrictos y exportación Ley 25.326.</span>
+          </a>
+        </div>
+
+        <div class="seo-interlinks" style="margin-top: 22px;">
+          <a href="https://clino-app-khaki.vercel.app/buscar/osde-en-caba" class="seo-pill-link" target="_blank" rel="noopener">Médicos con OSDE en CABA</a>
+          <a href="https://clino-app-khaki.vercel.app/buscar/odontologia-en-caba" class="seo-pill-link" target="_blank" rel="noopener">Odontología en CABA</a>
+          <a href="https://clino-app-khaki.vercel.app/buscar/ginecologia-y-obstetricia-en-caba" class="seo-pill-link" target="_blank" rel="noopener">Ginecología en CABA</a>
         </div>
       </div>
     </section>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turnero médico sin comisión ni cargo al paciente | Clino</title>
+  <meta name="description" content="Turnero online para médicos en Argentina con 0% cargo al paciente y 0% comisión en señas por Mercado Pago o alias. Calculá cuánto ahorran tus pacientes por mes." />
+  <link rel="canonical" href="https://clino-landing.vercel.app/turnero-sin-comision" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="Clino" />
+  <meta property="og:url" content="https://clino-landing.vercel.app/turnero-sin-comision" />
+  <meta property="og:title" content="Turnero médico sin comisión ni cargo al paciente | Clino" />
+  <meta property="og:description" content="Turnero online para médicos en Argentina con 0% cargo al paciente y 0% comisión en señas por Mercado Pago o alias. Calculá cuánto ahorran tus pacientes por mes." />
+  <meta property="og:image" content="https://clino-landing.vercel.app/assets/hero-clinic.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Turnero médico sin comisión ni cargo al paciente | Clino" />
+  <meta name="twitter:description" content="Turnero online para médicos en Argentina con 0% cargo al paciente y 0% comisión en señas por Mercado Pago o alias. Calculá cuánto ahorran tus pacientes por mes." />
+  <meta name="twitter:image" content="https://clino-landing.vercel.app/assets/hero-clinic.png" />
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/seo-page.css" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://clino-landing.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Turnero médico sin comisión",
+          "item": "https://clino-landing.vercel.app/turnero-sin-comision"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Clino",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "es-AR",
+      "url": "https://clino-landing.vercel.app/turnero-sin-comision",
+      "description": "Turnero online para médicos en Argentina con 0% cargo al paciente y 0% comisión en señas por Mercado Pago o alias. Calculá cuánto ahorran tus pacientes por mes.",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "ARS",
+        "price": "19500",
+        "description": "Piloto Consultorios Fundadores: 60 días bonificados sin tarjeta; luego 50% OFF congelado."
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Clino cobra algún porcentaje sobre las señas particulares?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. El consultorio carga su propio alias/CBU/CVU o link fijo de Mercado Pago y cobra el 100% directo en su cuenta, con 0% comisión de Clino."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿El paciente paga algo por reservar o reprogramar su turno?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nunca. Clino no cobra ningún cargo de gestión al paciente ni le exige crear usuario y contraseña."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto sale Clino después de los 60 días bonificados?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Si decidís continuar tras el piloto gratuito, accedés al 50% OFF Fundadores congelado 6–12 meses: ARS 19.500/mes para consultorio individual o ARS 44.500/mes para policonsultorio chico."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-link" aria-label="Inicio de Clino">
+        <img src="/assets/favicon.svg" alt="" class="brand-mark" width="30" height="30" />
+        <span>clino</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="/" class="nav-link">Inicio</a>
+        <a href="/#soluciones" class="nav-link">Soluciones</a>
+        <a href="/#calculadora" class="nav-link">Calculadora ROI</a>
+        <a href="#activar" class="nav-link">Piloto 60d</a>
+      </nav>
+      <div class="header-actions">
+        <a href="https://clino-app-khaki.vercel.app/ingresar" class="btn btn-secondary btn-sm header-cta-desktop" target="_blank" rel="noopener">Ingresar</a>
+        <a href="https://clino-app-khaki.vercel.app/alta" class="btn btn-primary btn-sm header-cta-desktop" target="_blank" rel="noopener">Alta 60 días gratis</a>
+        <button id="mobileMenuBtn" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobileMenu" class="mobile-menu" aria-label="Navegación móvil">
+      <a href="/" class="nav-link">Inicio</a>
+      <a href="/#soluciones" class="nav-link">Soluciones</a>
+      <a href="#activar" class="nav-link">Piloto 60 días</a>
+      <a href="https://clino-app-khaki.vercel.app/alta" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Alta 60 días gratis</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="seo-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Ruta de navegación">
+          <a href="/">Inicio</a>
+          <span aria-hidden="true">›</span>
+          <span>Turnero médico sin comisión</span>
+        </nav>
+
+        <div class="seo-hero-grid">
+          <div>
+            <span class="eyebrow">Cero peajes · 100% marca propia</span>
+            <h1 class="seo-hero-title">Un turnero médico <span class="serif-em">sin comisión ni cargo sorpresa para tus pacientes.</span></h1>
+            <p class="seo-hero-lead">Cobrarle un recargo al paciente para sacar turno daña tu relación con él y empuja consultas de vuelta a WhatsApp. Con Clino tu portal es 100% tuyo: 0% peaje al reservar y 0% comisión en señas particulares.</p>
+            <div class="hero-cta-group">
+              <a href="https://clino-app-khaki.vercel.app/alta" class="btn btn-primary" target="_blank" rel="noopener">Probar 60 días gratis (sin tarjeta)</a>
+              <a href="https://clino-app-khaki.vercel.app/c/consultorio-colegiales" class="btn btn-secondary" target="_blank" rel="noopener">Ver seña directa 0% en vivo →</a>
+            </div>
+            <div class="seo-trust-list">
+            <span class="seo-trust-pill">✓ 0% cargo al paciente</span>
+            <span class="seo-trust-pill">✓ 0% comisión en señas</span>
+            <span class="seo-trust-pill">✓ Sin competencia al lado</span>
+            <span class="seo-trust-pill">✓ Cobro directo MP / alias</span>
+            </div>
+          </div>
+
+          <aside class="seo-summary-card">
+            <span class="seo-summary-label">En producción hoy · Argentina</span>
+            <h2>Sin intermediarios en tus cobros ni en tus pacientes</h2>
+            <ul class="seo-summary-list">
+            <li>0% cargo de gestión al paciente al reservar, reprogramar o cancelar.</li>
+            <li>Seña particular directa a tu alias/CBU/CVU o link de Mercado Pago.</li>
+            <li>Nunca mostramos médicos de la competencia al lado de tu agenda.</li>
+            <li>Costo fijo y predecible en ARS con 60 días gratis para probar.</li>
+            </ul>
+            <a href="#activar" class="btn btn-accent btn-sm" style="width: 100%;">Pedir puesta en marcha en 48 hs</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Calculadora rápida</span>
+          <h2 class="section-title">¿Cuánto pagan de más tus pacientes por año con un turnero con cargo?</h2>
+        </div>
+        <div class="seo-toll-calc">
+          <div class="slider-list">
+            <div>
+              <div class="slider-header">
+                <label for="tollCalcPatients">Turnos mensuales totales del centro</label>
+                <span id="tollPatientsVal" class="slider-val">240 turnos/mes</span>
+              </div>
+              <input id="tollCalcPatients" type="range" min="40" max="1200" step="20" value="240" />
+            </div>
+            <div>
+              <div class="slider-header">
+                <label for="tollCalcFee">Cargo de gestión cobrado al paciente por turno</label>
+                <span id="tollFeeVal" class="slider-val">ARS 1.500 por turno</span>
+              </div>
+              <input id="tollCalcFee" type="range" min="500" max="4000" step="100" value="1500" />
+            </div>
+          </div>
+          <div class="seo-toll-result">
+            <span class="seo-summary-label">Costo mensual trasladado a tus pacientes</span>
+            <div id="tollMonthlyOut" class="seo-toll-big">ARS 360.000</div>
+            <div id="tollYearlyOut" style="font-size: 0.88rem; color: #E4F1F0;">Ahorro anual para tus pacientes: ARS 4.320.000</div>
+            <div style="font-size: 0.78rem; color: #BCE2DF; margin-top: 4px;">Con Clino este monto es siempre <strong>ARS 0</strong>.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Comparativa directa</span>
+          <h2 class="section-title">Qué cambia en el día a día de tu consultorio.</h2>
+        </div>
+        <div class="seo-table-wrap">
+          <table class="seo-table">
+            <thead>
+              <tr><th>Flujo</th><th>Clino</th><th>Plataformas con peaje al paciente</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Costo para el paciente al reservar</td><td class="col-clino">ARS 0 siempre.</td><td>Cargo de gestión por turno cobrado al paciente.</td></tr>
+            <tr><td>Seña de consulta particular</td><td class="col-clino">Directo a tu alias/CBU/CVU o link fijo de Mercado Pago (0% comisión Clino).</td><td>Retenciones, plazos de acreditación o comisión por transacción.</td></tr>
+            <tr><td>Propiedad de la experiencia</td><td class="col-clino">Portal exclusivo de tu consultorio (/c/tu-centro), sin terceros.</td><td>Marketplace donde el paciente ve alternativas competidoras.</td></tr>
+            <tr><td>Reprogramación y cancelación</td><td class="col-clino">Link sin clave /turno/[token] que libera el hueco al instante.</td><td>Muchas veces requiere iniciar sesión o volver a pagar cargo.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="seo-note-callout">Ideal si tus pacientes se quejan de pagar un cargo extra para sacar turno o si no querés ceder un porcentaje de cada consulta particular.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="seo-grid-3">
+          <article class="seo-card">
+            <span class="seo-card-kicker">01 / CONFIANZA</span>
+            <h3>Más turnos terminados, menos abandono</h3>
+            <p>Cuando el paciente encuentra un recargo en el último paso, cierra la pestaña y manda un WhatsApp. Sin peaje ni registro obligatorio, termina la reserva en segundos.</p>
+          </article>
+          <article class="seo-card">
+            <span class="seo-card-kicker">02 / SEÑA DIRECTA</span>
+            <h3>Protegé tu hora particular sin comisiones</h3>
+            <p>Activá un monto sugerido en ARS por médico y mostrá tu alias/CBU/CVU o link de Mercado Pago en la confirmación y en /turno/[token]. La plata va derecho a tu cuenta.</p>
+          </article>
+          <article class="seo-card">
+            <span class="seo-card-kicker">03 / PREVISIBILIDAD</span>
+            <h3>Abono simple en pesos</h3>
+            <p>Sin costos escondidos por cantidad de pacientes ni porcentajes sobre tu facturación. 60 días bonificados y luego tarifas Fundadores congeladas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="activar" class="section section-muted">
+      <div class="container seo-cta-split">
+        <div>
+          <span class="eyebrow">Piloto Consultorios Fundadores</span>
+          <h2 class="section-title">60 días bonificados, sin tarjeta y sin permanencia.</h2>
+          <p class="section-desc">Cargamos tu grilla, tus reglas de prepaga y tu CSV inicial en 48 hs hábiles. Si al Día 60 decidís continuar, congelás 50% OFF Fundadores por 6 a 12 meses.</p>
+          <div class="seo-pricing-strip">
+            <div class="seo-price-mini">
+              <span>Consultorio individual (1–2 prof.)</span>
+              <strong>ARS 19.500 / mes</strong>
+              <span>Lista ARS 39.000 · 50% OFF Fundadores</span>
+            </div>
+            <div class="seo-price-mini">
+              <span>Policonsultorio chico (3–10 prof.)</span>
+              <strong>ARS 44.500 / mes</strong>
+              <span>Lista ARS 89.000 · 50% OFF Fundadores</span>
+            </div>
+          </div>
+          <div class="seo-interlinks" style="margin-top: 18px;">
+          <a href="https://clino-app-khaki.vercel.app/alta" class="seo-pill-link" target="_blank" rel="noopener">Crear portal sin comisión (60 días)</a>
+          <a href="/alternativa-drapp" class="seo-pill-link">Comparar alternativa a DrApp</a>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3>Pedí tu portal en 48 hs</h3>
+          <p class="form-card-sub">Dejanos tus datos y coordinamos la activación del piloto sin cargo.</p>
+          <div id="seoLeadError" class="form-error" role="alert" style="display:none;"></div>
+          <form id="seoLeadForm" data-source="seo-turnero-sin-comision" novalidate>
+            <input id="slWebsiteHp" type="text" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" />
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="slNombre" class="field-label">Tu nombre *</label>
+                <input id="slNombre" type="text" class="field-control" placeholder="Ej: Dra. Ana Gómez" required />
+              </div>
+              <div class="field-group">
+                <label for="slCentro" class="field-label">Consultorio / Centro *</label>
+                <input id="slCentro" type="text" class="field-control" placeholder="Ej: Centro Médico Caballito" required />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="slBarrio" class="field-label">Barrio / Ciudad *</label>
+                <input id="slBarrio" type="text" class="field-control" placeholder="Ej: Belgrano, CABA" required />
+              </div>
+              <div class="field-group">
+                <label for="slEspecialidad" class="field-label">Especialidad principal *</label>
+                <input id="slEspecialidad" type="text" class="field-control" placeholder="Ej: Dermatología / Odontología" required />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="slProfs" class="field-label">Profesionales</label>
+                <select id="slProfs" class="field-control">
+                  <option value="1-2 profesionales">1 a 2 profesionales</option>
+                  <option value="3-8 profesionales" selected>3 a 8 profesionales</option>
+                  <option value="9-20 profesionales">9 a 20 profesionales</option>
+                  <option value="Más de 20 profesionales">Más de 20 profesionales</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="slSistema" class="field-label">Sistema actual</label>
+                <input id="slSistema" type="text" class="field-control" value="Plataforma con comisión al paciente" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="slContacto" class="field-label">WhatsApp o email de contacto *</label>
+              <input id="slContacto" type="text" class="field-control" placeholder="11 5555-1234 o direccion@tucentro.com.ar" required />
+            </div>
+            <button id="seoLeadSubmit" type="submit" class="btn btn-primary" style="width:100%;">Activar piloto 60 días sin cargo</button>
+          </form>
+          <div id="seoLeadSuccess" class="form-success" style="display:none;margin-top:12px;" aria-live="polite">
+            <strong>¡Solicitud recibida!</strong> Código: <code id="seoLeadCode">—</code>. Te contactamos en menos de 24 hs hábiles.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2 class="section-title">Dudas concretas antes de arrancar.</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>¿Clino cobra algún porcentaje sobre las señas particulares?</span>
+              <span class="faq-icon">−</span>
+            </button>
+            <div class="faq-panel">No. El consultorio carga su propio alias/CBU/CVU o link fijo de Mercado Pago y cobra el 100% directo en su cuenta, con 0% comisión de Clino.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿El paciente paga algo por reservar o reprogramar su turno?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">Nunca. Clino no cobra ningún cargo de gestión al paciente ni le exige crear usuario y contraseña.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Cuánto sale Clino después de los 60 días bonificados?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">Si decidís continuar tras el piloto gratuito, accedés al 50% OFF Fundadores congelado 6–12 meses: ARS 19.500/mes para consultorio individual o ARS 44.500/mes para policonsultorio chico.</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 28px;">
+          <h3 style="font-size: 0.96rem; margin: 0 0 8px;">Otras soluciones Clino en Argentina</h3>
+          <div class="seo-interlinks">
+            <a href="/" class="seo-pill-link">Inicio Clino</a>
+          <a href="/alternativa-drapp" class="seo-pill-link">Alternativa a DrApp</a>
+          <a href="/turnero-odontologia" class="seo-pill-link">Turnero odontología</a>
+          <a href="/turnero-kinesiologia" class="seo-pill-link">Turnero kinesiología</a>
+          <a href="/coworking-medico" class="seo-pill-link">Coworking médico</a>
+          <a href="/historia-clinica-ley-26529" class="seo-pill-link">HC Ley 26.529</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>clino</strong> · Portal propio y gestión ambulatoria en Argentina.
+        <div style="margin-top: 4px; font-size: 0.78rem;">Ley 25.326 (Datos Personales) · Ley 26.529 (Historia Clínica) · Ley 27.553 (Receta Digital).</div>
+      </div>
+      <div class="footer-links">
+        <a href="https://clino-app-khaki.vercel.app/" target="_blank" rel="noopener">Buscador Clino</a>
+        <a href="https://clino-app-khaki.vercel.app/alta" target="_blank" rel="noopener">Alta 60d</a>
+        <a href="https://clino-app-khaki.vercel.app/privacidad" target="_blank" rel="noopener">Privacidad</a>
+        <a href="https://clino-app-khaki.vercel.app/terminos" target="_blank" rel="noopener">Términos</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/lead-widget.js" defer></script>
+</body>
+</html>
