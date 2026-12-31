@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alternativa a iTurnos en Argentina: turnos sin clave | Clino</title>
+  <meta name="description" content="Buscás una alternativa a iTurnos en Argentina? Con Clino tus pacientes y familias reservan con su DNI sin crear usuario ni clave, con reglas por plan de prepaga y 0% cargo al paciente." />
+  <link rel="canonical" href="https://clino-landing.vercel.app/alternativa-iturnos" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="Clino" />
+  <meta property="og:url" content="https://clino-landing.vercel.app/alternativa-iturnos" />
+  <meta property="og:title" content="Alternativa a iTurnos en Argentina: turnos sin clave | Clino" />
+  <meta property="og:description" content="Buscás una alternativa a iTurnos en Argentina? Con Clino tus pacientes y familias reservan con su DNI sin crear usuario ni clave, con reglas por plan de prepaga y 0% cargo al paciente." />
+  <meta property="og:image" content="https://clino-landing.vercel.app/assets/hero-clinic.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Alternativa a iTurnos en Argentina: turnos sin clave | Clino" />
+  <meta name="twitter:description" content="Buscás una alternativa a iTurnos en Argentina? Con Clino tus pacientes y familias reservan con su DNI sin crear usuario ni clave, con reglas por plan de prepaga y 0% cargo al paciente." />
+  <meta name="twitter:image" content="https://clino-landing.vercel.app/assets/hero-clinic.png" />
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/seo-page.css" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://clino-landing.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Alternativa a iTurnos en Argentina",
+          "item": "https://clino-landing.vercel.app/alternativa-iturnos"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Clino",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "es-AR",
+      "url": "https://clino-landing.vercel.app/alternativa-iturnos",
+      "description": "Buscás una alternativa a iTurnos en Argentina? Con Clino tus pacientes y familias reservan con su DNI sin crear usuario ni clave, con reglas por plan de prepaga y 0% cargo al paciente.",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "ARS",
+        "price": "19500",
+        "description": "Piloto Consultorios Fundadores: 60 días bonificados sin tarjeta; luego 50% OFF congelado."
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Mis pacientes tienen que crear usuario o recordar contraseña?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Reservan en segundos con su DNI y pueden cancelar o reprogramar desde el link único /turno/[token] sin iniciar sesión."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Sirve para consultorios con varias especialidades o pediatría?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Cada profesional tiene su agenda, duración de turno, reglas por prepaga y arancel particular independiente."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta probar Clino?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El Piloto Consultorios Fundadores son 60 días sin cargo ni tarjeta, sin renovación automática. Después podés congelar 50% OFF (ARS 19.500/mes indiv. o ARS 44.500/mes policonsultorio chico)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Los recordatorios automáticos por email o WhatsApp vienen activos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Desde el día uno tenés el link /turno/[token] y botón de WhatsApp directo para recepción. Los recordatorios automáticos por email 24h/48h son opcionales y requieren dominio verificado + RESEND_API_KEY."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-link" aria-label="Inicio de Clino">
+        <img src="/assets/favicon.svg" alt="" class="brand-mark" width="30" height="30" />
+        <span>clino</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="/" class="nav-link">Inicio</a>
+        <a href="/#soluciones" class="nav-link">Soluciones</a>
+        <a href="/#calculadora" class="nav-link">Calculadora ROI</a>
+        <a href="#activar" class="nav-link">Piloto 60d</a>
+      </nav>
+      <div class="header-actions">
+        <a href="https://clino-app-khaki.vercel.app/ingresar" class="btn btn-secondary btn-sm header-cta-desktop" target="_blank" rel="noopener">Ingresar</a>
+        <a href="https://clino-app-khaki.vercel.app/alta" class="btn btn-primary btn-sm header-cta-desktop" target="_blank" rel="noopener">Alta 60 días gratis</a>
+        <button id="mobileMenuBtn" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobileMenu" class="mobile-menu" aria-label="Navegación móvil">
+      <a href="/" class="nav-link">Inicio</a>
+      <a href="/#soluciones" class="nav-link">Soluciones</a>
+      <a href="#activar" class="nav-link">Piloto 60 días</a>
+      <a href="https://clino-app-khaki.vercel.app/alta" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Alta 60 días gratis</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="seo-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Ruta de navegación">
+          <a href="/">Inicio</a>
+          <span aria-hidden="true">›</span>
+          <span>Alternativa a iTurnos en Argentina</span>
+        </nav>
+
+        <div class="seo-hero-grid">
+          <div>
+            <span class="eyebrow">Cero contraseñas · Validación de prepagas</span>
+            <h1 class="seo-hero-title">Una alternativa a iTurnos <span class="serif-em">donde tus pacientes reservan sin crear clave.</span></h1>
+            <p class="seo-hero-lead">Cuando un turnero obliga a registrarse con mail y contraseña, muchos pacientes mayores y familias abandonan y terminan llamando o mandando WhatsApp. Con Clino reservan directo en tu portal con su DNI, validando prepaga antes de confirmar.</p>
+            <div class="hero-cta-group">
+              <a href="https://clino-app-khaki.vercel.app/alta" class="btn btn-primary" target="_blank" rel="noopener">Probar 60 días gratis (sin tarjeta)</a>
+              <a href="https://clino-app-khaki.vercel.app/c/consultorio-colegiales" class="btn btn-secondary" target="_blank" rel="noopener">Probar reserva sin clave →</a>
+            </div>
+            <div class="seo-trust-list">
+            <span class="seo-trust-pill">✓ Sin usuario ni clave</span>
+            <span class="seo-trust-pill">✓ Link /turno/[token]</span>
+            <span class="seo-trust-pill">✓ Migración en 48 hs</span>
+            <span class="seo-trust-pill">✓ 60 días sin tarjeta</span>
+            </div>
+          </div>
+
+          <aside class="seo-summary-card">
+            <span class="seo-summary-label">En producción hoy · Argentina</span>
+            <h2>Qué mejora al migrar desde iTurnos</h2>
+            <ul class="seo-summary-list">
+            <li>Reserva directa con DNI, sin registro previo ni contraseñas olvidadas.</li>
+            <li>Autogestión /turno/[token] por link único para cancelar o reprogramar.</li>
+            <li>Reglas de admisión por prepaga y 1.ª vez antes de mostrar horarios.</li>
+            <li>0% cargo de gestión al paciente y 0% comisión en señas directas.</li>
+            </ul>
+            <a href="#activar" class="btn btn-accent btn-sm" style="width: 100%;">Pedir puesta en marcha en 48 hs</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Comparativa directa</span>
+          <h2 class="section-title">Qué cambia en el día a día de tu consultorio.</h2>
+        </div>
+        <div class="seo-table-wrap">
+          <table class="seo-table">
+            <thead>
+              <tr><th>Flujo</th><th>Clino (Piloto Fundadores)</th><th>Turneros con registro obligatorio</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Fricción para sacar turno</td><td class="col-clino">Solo DNI y datos de contacto. Cero cuentas ni claves para el paciente.</td><td>El paciente debe crear usuario, validar mail o recuperar contraseña.</td></tr>
+            <tr><td>Cancelación y reprogramación</td><td class="col-clino">Link único /turno/[token] que libera el horario en segundos.</td><td>Requiere iniciar sesión o llamar a recepción para liberar el hueco.</td></tr>
+            <tr><td>Reglas por plan y 1.ª vez</td><td class="col-clino">Filtra planes exactos y bloquea primeras veces no admitidas antes de reservar.</td><td>Recepción detecta el error cuando el turno ya fue tomado.</td></tr>
+            <tr><td>Recetas y estudios</td><td class="col-clino">Bandeja asíncrona separada del WhatsApp con link HTTPS al PDF y sello de aviso.</td><td>Pedidos mezclados entre chats y llamadas.</td></tr>
+            <tr><td>Salida y propiedad de datos</td><td class="col-clino">Exportación CSV UTF-8 (;) exclusiva del admin en cualquier momento.</td><td>Mayor fricción manual para llevarte tu padrón.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="seo-note-callout">Comparativa orientativa por categoría funcional en Argentina. Clino no tiene afiliación con marcas de terceros; los recordatorios automáticos por email son opcionales sujetos a dominio verificado.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="seo-grid-3">
+          <article class="seo-card">
+            <span class="seo-card-kicker">01 / MENOS LLAMADAS</span>
+            <h3>Ideal para pediatría y pacientes mayores</h3>
+            <p>Cuando reservar lleva 30 segundos sin recordar claves, baja el volumen de mensajes de soporte a tu recepción.</p>
+          </article>
+          <article class="seo-card">
+            <span class="seo-card-kicker">02 / AGENDA LIMPIA</span>
+            <h3>Cada cancelación libera el horario al instante</h3>
+            <p>El paciente recibe su enlace personal /turno/[token] y reprograma solo, evitando huecos vacíos en la grilla.</p>
+          </article>
+          <article class="seo-card">
+            <span class="seo-card-kicker">03 / EN 48 HS</span>
+            <h3>Migración asistida sin parar tu consultorio</h3>
+            <p>Cargamos tus profesionales, franjas semanales, reglas de prepaga y padrón CSV inicial durante el piloto de 60 días sin cargo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="activar" class="section section-muted">
+      <div class="container seo-cta-split">
+        <div>
+          <span class="eyebrow">Piloto Consultorios Fundadores</span>
+          <h2 class="section-title">60 días bonificados, sin tarjeta y sin permanencia.</h2>
+          <p class="section-desc">Cargamos tu grilla, tus reglas de prepaga y tu CSV inicial en 48 hs hábiles. Si al Día 60 decidís continuar, congelás 50% OFF Fundadores por 6 a 12 meses.</p>
+          <div class="seo-pricing-strip">
+            <div class="seo-price-mini">
+              <span>Consultorio individual (1–2 prof.)</span>
+              <strong>ARS 19.500 / mes</strong>
+              <span>Lista ARS 39.000 · 50% OFF Fundadores</span>
+            </div>
+            <div class="seo-price-mini">
+              <span>Policonsultorio chico (3–10 prof.)</span>
+              <strong>ARS 44.500 / mes</strong>
+              <span>Lista ARS 89.000 · 50% OFF Fundadores</span>
+            </div>
+          </div>
+          <div class="seo-interlinks" style="margin-top: 18px;">
+          <a href="https://clino-app-khaki.vercel.app/buscar/pediatria-en-caba" class="seo-pill-link" target="_blank" rel="noopener">Ver pediatría en CABA</a>
+          <a href="/alternativa-drapp" class="seo-pill-link">Comparar alternativa a DrApp</a>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3>Pedí tu portal en 48 hs</h3>
+          <p class="form-card-sub">Dejanos tus datos y coordinamos la activación del piloto sin cargo.</p>
+          <div id="seoLeadError" class="form-error" role="alert" style="display:none;"></div>
+          <form id="seoLeadForm" data-source="seo-alternativa-iturnos" novalidate>
+            <input id="slWebsiteHp" type="text" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" />
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="slNombre" class="field-label">Tu nombre *</label>
+                <input id="slNombre" type="text" class="field-control" placeholder="Ej: Dra. Ana Gómez" required />
+              </div>
+              <div class="field-group">
+                <label for="slCentro" class="field-label">Consultorio / Centro *</label>
+                <input id="slCentro" type="text" class="field-control" placeholder="Ej: Centro Médico Caballito" required />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="slBarrio" class="field-label">Barrio / Ciudad *</label>
+                <input id="slBarrio" type="text" class="field-control" placeholder="Ej: Belgrano, CABA" required />
+              </div>
+              <div class="field-group">
+                <label for="slEspecialidad" class="field-label">Especialidad principal *</label>
+                <input id="slEspecialidad" type="text" class="field-control" placeholder="Ej: Pediatría / Clínica Médica" required />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="slProfs" class="field-label">Profesionales</label>
+                <select id="slProfs" class="field-control">
+                  <option value="1-2 profesionales">1 a 2 profesionales</option>
+                  <option value="3-8 profesionales" selected>3 a 8 profesionales</option>
+                  <option value="9-20 profesionales">9 a 20 profesionales</option>
+                  <option value="Más de 20 profesionales">Más de 20 profesionales</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="slSistema" class="field-label">Sistema actual</label>
+                <input id="slSistema" type="text" class="field-control" value="iTurnos" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="slContacto" class="field-label">WhatsApp o email de contacto *</label>
+              <input id="slContacto" type="text" class="field-control" placeholder="11 5555-1234 o direccion@tucentro.com.ar" required />
+            </div>
+            <button id="seoLeadSubmit" type="submit" class="btn btn-primary" style="width:100%;">Activar piloto 60 días sin cargo</button>
+          </form>
+          <div id="seoLeadSuccess" class="form-success" style="display:none;margin-top:12px;" aria-live="polite">
+            <strong>¡Solicitud recibida!</strong> Código: <code id="seoLeadCode">—</code>. Te contactamos en menos de 24 hs hábiles.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2 class="section-title">Dudas concretas antes de arrancar.</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>¿Mis pacientes tienen que crear usuario o recordar contraseña?</span>
+              <span class="faq-icon">−</span>
+            </button>
+            <div class="faq-panel">No. Reservan en segundos con su DNI y pueden cancelar o reprogramar desde el link único /turno/[token] sin iniciar sesión.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Sirve para consultorios con varias especialidades o pediatría?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">Sí. Cada profesional tiene su agenda, duración de turno, reglas por prepaga y arancel particular independiente.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Cuánto cuesta probar Clino?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">El Piloto Consultorios Fundadores son 60 días sin cargo ni tarjeta, sin renovación automática. Después podés congelar 50% OFF (ARS 19.500/mes indiv. o ARS 44.500/mes policonsultorio chico).</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Los recordatorios automáticos por email o WhatsApp vienen activos?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">Desde el día uno tenés el link /turno/[token] y botón de WhatsApp directo para recepción. Los recordatorios automáticos por email 24h/48h son opcionales y requieren dominio verificado + RESEND_API_KEY.</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 28px;">
+          <h3 style="font-size: 0.96rem; margin: 0 0 8px;">Otras soluciones Clino en Argentina</h3>
+          <div class="seo-interlinks">
+            <a href="/" class="seo-pill-link">Inicio Clino</a>
+          <a href="/alternativa-drapp" class="seo-pill-link">Alternativa a DrApp</a>
+          <a href="/turnero-sin-comision" class="seo-pill-link">Turnero sin comisión</a>
+          <a href="/turnero-odontologia" class="seo-pill-link">Turnero odontología</a>
+          <a href="/turnero-kinesiologia" class="seo-pill-link">Turnero kinesiología</a>
+          <a href="/coworking-medico" class="seo-pill-link">Coworking médico</a>
+          <a href="/historia-clinica-ley-26529" class="seo-pill-link">HC Ley 26.529</a>
+          <a href="/alternativa-doctoralia" class="seo-pill-link">Alternativa a Doctoralia</a>
+          <a href="/turnero-ginecologia-obstetricia" class="seo-pill-link">Turnero ginecología</a>
+          <a href="/turnero-diagnostico-imagenes" class="seo-pill-link">Turnero diagnóstico</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>clino</strong> · Portal propio y gestión ambulatoria en Argentina.
+        <div style="margin-top: 4px; font-size: 0.78rem;">Ley 25.326 (Datos Personales) · Ley 26.529 (Historia Clínica) · Ley 27.553 (Receta Digital).</div>
+      </div>
+      <div class="footer-links">
+        <a href="https://clino-app-khaki.vercel.app/" target="_blank" rel="noopener">Buscador Clino</a>
+        <a href="https://clino-app-khaki.vercel.app/alta" target="_blank" rel="noopener">Alta 60d</a>
+        <a href="https://clino-app-khaki.vercel.app/privacidad" target="_blank" rel="noopener">Privacidad</a>
+        <a href="https://clino-app-khaki.vercel.app/terminos" target="_blank" rel="noopener">Términos</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/lead-widget.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turnero online para diagnóstico por imágenes y ecografías | Clino</title>
+  <meta name="description" content="Turnero para centros de diagnóstico por imágenes, ecografías, Doppler y radiología en Argentina: preparación previa automática por estudio, reglas de prepagas y 0% peaje al paciente." />
+  <link rel="canonical" href="https://clino-landing.vercel.app/turnero-diagnostico-imagenes" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="Clino" />
+  <meta property="og:url" content="https://clino-landing.vercel.app/turnero-diagnostico-imagenes" />
+  <meta property="og:title" content="Turnero online para diagnóstico por imágenes y ecografías | Clino" />
+  <meta property="og:description" content="Turnero para centros de diagnóstico por imágenes, ecografías, Doppler y radiología en Argentina: preparación previa automática por estudio, reglas de prepagas y 0% peaje al paciente." />
+  <meta property="og:image" content="https://clino-landing.vercel.app/assets/hero-clinic.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Turnero online para diagnóstico por imágenes y ecografías | Clino" />
+  <meta name="twitter:description" content="Turnero para centros de diagnóstico por imágenes, ecografías, Doppler y radiología en Argentina: preparación previa automática por estudio, reglas de prepagas y 0% peaje al paciente." />
+  <meta name="twitter:image" content="https://clino-landing.vercel.app/assets/hero-clinic.png" />
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/seo-page.css" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://clino-landing.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Turnero para diagnóstico por imágenes",
+          "item": "https://clino-landing.vercel.app/turnero-diagnostico-imagenes"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Clino",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "es-AR",
+      "url": "https://clino-landing.vercel.app/turnero-diagnostico-imagenes",
+      "description": "Turnero para centros de diagnóstico por imágenes, ecografías, Doppler y radiología en Argentina: preparación previa automática por estudio, reglas de prepagas y 0% peaje al paciente.",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "ARS",
+        "price": "19500",
+        "description": "Piloto Consultorios Fundadores: 60 días bonificados sin tarjeta; luego 50% OFF congelado."
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cada tipo de estudio puede mostrar una preparación diferente?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Las indicaciones previas se adaptan automáticamente según el tipo de prestación (ecografía abdominal, estudios ginecológicos, radiología, etc.)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿El paciente tiene que registrarse con contraseña para pedir turno de estudio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Elige estudio, prepaga y horario en el portal sin crear clave, y gestiona cambios desde su enlace único /turno/[token]."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto demora configurar nuestro centro de diagnóstico?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En el Piloto Fundadores (60 días sin cargo) cargamos tus equipos/salas, estudios, duraciones y reglas de prepagas en 48 hs hábiles."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-link" aria-label="Inicio de Clino">
+        <img src="/assets/favicon.svg" alt="" class="brand-mark" width="30" height="30" />
+        <span>clino</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="/" class="nav-link">Inicio</a>
+        <a href="/#soluciones" class="nav-link">Soluciones</a>
+        <a href="/#calculadora" class="nav-link">Calculadora ROI</a>
+        <a href="#activar" class="nav-link">Piloto 60d</a>
+      </nav>
+      <div class="header-actions">
+        <a href="https://clino-app-khaki.vercel.app/ingresar" class="btn btn-secondary btn-sm header-cta-desktop" target="_blank" rel="noopener">Ingresar</a>
+        <a href="https://clino-app-khaki.vercel.app/alta" class="btn btn-primary btn-sm header-cta-desktop" target="_blank" rel="noopener">Alta 60 días gratis</a>
+        <button id="mobileMenuBtn" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobileMenu" class="mobile-menu" aria-label="Navegación móvil">
+      <a href="/" class="nav-link">Inicio</a>
+      <a href="/#soluciones" class="nav-link">Soluciones</a>
+      <a href="#activar" class="nav-link">Piloto 60 días</a>
+      <a href="https://clino-app-khaki.vercel.app/alta" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Alta 60 días gratis</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="seo-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Ruta de navegación">
+          <a href="/">Inicio</a>
+          <span aria-hidden="true">›</span>
+          <span>Turnero para diagnóstico por imágenes</span>
+        </nav>
+
+        <div class="seo-hero-grid">
+          <div>
+            <span class="eyebrow">Estudios · Preparación dinámica</span>
+            <h1 class="seo-hero-title">Turnero para diagnóstico por imágenes <span class="serif-em">con preparación por estudio y cero turnos desperdiciados.</span></h1>
+            <p class="seo-hero-lead">Un paciente que llega sin ayuno o sin orden a una ecografía cuesta media hora de equipo vacío. Clino valida la prepaga y muestra la preparación exacta de cada estudio antes de confirmar el turno, sin obligar a crear contraseñas.</p>
+            <div class="hero-cta-group">
+              <a href="https://clino-app-khaki.vercel.app/alta" class="btn btn-primary" target="_blank" rel="noopener">Probar 60 días gratis (sin tarjeta)</a>
+              <a href="https://clino-app-khaki.vercel.app/c/dci-palermo" class="btn btn-secondary" target="_blank" rel="noopener">Ver centro de imágenes demo →</a>
+            </div>
+            <div class="seo-trust-list">
+            <span class="seo-trust-pill">✓ Prep. automática por estudio</span>
+            <span class="seo-trust-pill">✓ Equipos sin huecos</span>
+            <span class="seo-trust-pill">✓ Sin registro ni clave</span>
+            <span class="seo-trust-pill">✓ Seña directa 0%</span>
+            </div>
+          </div>
+
+          <aside class="seo-summary-card">
+            <span class="seo-summary-label">En producción hoy · Argentina</span>
+            <h2>Orden operativo para estudios con equipamiento crítico</h2>
+            <ul class="seo-summary-list">
+            <li>Preparación dinámica por estudio (ayuno, vejiga llena, radiología y Doppler).</li>
+            <li>Validación previa de obra social/prepaga y plan antes de tomar el slot.</li>
+            <li>Autogestión /turno/[token] para liberar equipos si el paciente reprograma.</li>
+            <li>0% cargo de gestión al paciente y 0% comisión en estudios particulares.</li>
+            </ul>
+            <a href="#activar" class="btn btn-accent btn-sm" style="width: 100%;">Pedir puesta en marcha en 48 hs</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Comparativa directa</span>
+          <h2 class="section-title">Qué cambia en el día a día de tu consultorio.</h2>
+        </div>
+        <div class="seo-table-wrap">
+          <table class="seo-table">
+            <thead>
+              <tr><th>Desafío del centro de imágenes</th><th>Cómo lo resuelve Clino</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>Estudios suspendidos por mala preparación</td><td class="col-clino">Al elegir ecografía abdominal, Doppler o radiología, el paciente ve la preparación previa antes de confirmar y en su link /turno/[token].</td></tr>
+            <tr><td>Recepción desbordada cotizando prepagas y planes</td><td class="col-clino">Las reglas de cobertura definen planes admitidos, copagos y restricciones antes de mostrar horarios libres.</td></tr>
+            <tr><td>Inasistencias en franjas cortas de alto costo</td><td class="col-clino">El paciente cancela o reprograma solo desde /turno/[token] liberando el horario para otro estudio al instante.</td></tr>
+            <tr><td>Pedidos de envío de informes y dudas de órdenes</td><td class="col-clino">Bandeja asíncrona separada para recibir consultas/PDFs sin mezclarlos con la agenda del día.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="seo-note-callout">Ideal para centros de ecografía, Doppler, radiología y mamografía en CABA y GBA. Piloto de 60 días sin cargo ni tarjeta.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="seo-grid-3">
+          <article class="seo-card">
+            <span class="seo-card-kicker">01 / EQUIPOS OCUPADOS</span>
+            <h3>Menos demoras por dudas administrativas</h3>
+            <p>Cuando el paciente ya conoce preparación, dirección y cobertura desde el portal, la atención en mostrador fluye mucho más rápido.</p>
+          </article>
+          <article class="seo-card">
+            <span class="seo-card-kicker">02 / MULTI-MODALIDAD</span>
+            <h3>Agendas separadas por equipo o estudio</h3>
+            <p>Configurá duraciones distintas (15, 20 o 30 min) para Ecografías, Doppler, Radiología, Mamografía o Resonancia.</p>
+          </article>
+          <article class="seo-card">
+            <span class="seo-card-kicker">03 / COBRO DIRECTO</span>
+            <h3>Particular con seña sin comisiones</h3>
+            <p>Para estudios particulares, mostrá alias/CBU/CVU o link fijo de Mercado Pago con 0% comisión de Clino.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="activar" class="section section-muted">
+      <div class="container seo-cta-split">
+        <div>
+          <span class="eyebrow">Piloto Consultorios Fundadores</span>
+          <h2 class="section-title">60 días bonificados, sin tarjeta y sin permanencia.</h2>
+          <p class="section-desc">Cargamos tu grilla, tus reglas de prepaga y tu CSV inicial en 48 hs hábiles. Si al Día 60 decidís continuar, congelás 50% OFF Fundadores por 6 a 12 meses.</p>
+          <div class="seo-pricing-strip">
+            <div class="seo-price-mini">
+              <span>Consultorio individual (1–2 prof.)</span>
+              <strong>ARS 19.500 / mes</strong>
+              <span>Lista ARS 39.000 · 50% OFF Fundadores</span>
+            </div>
+            <div class="seo-price-mini">
+              <span>Policonsultorio chico (3–10 prof.)</span>
+              <strong>ARS 44.500 / mes</strong>
+              <span>Lista ARS 89.000 · 50% OFF Fundadores</span>
+            </div>
+          </div>
+          <div class="seo-interlinks" style="margin-top: 18px;">
+          <a href="https://clino-app-khaki.vercel.app/buscar/osde-en-caba" class="seo-pill-link" target="_blank" rel="noopener">Ver buscador por prepaga en CABA</a>
+          <a href="/turnero-sin-comision" class="seo-pill-link">Turnero sin comisión</a>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3>Pedí tu portal en 48 hs</h3>
+          <p class="form-card-sub">Dejanos tus datos y coordinamos la activación del piloto sin cargo.</p>
+          <div id="seoLeadError" class="form-error" role="alert" style="display:none;"></div>
+          <form id="seoLeadForm" data-source="seo-turnero-diagnostico-imagenes" novalidate>
+            <input id="slWebsiteHp" type="text" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" />
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="slNombre" class="field-label">Tu nombre *</label>
+                <input id="slNombre" type="text" class="field-control" placeholder="Ej: Dra. Ana Gómez" required />
+              </div>
+              <div class="field-group">
+                <label for="slCentro" class="field-label">Consultorio / Centro *</label>
+                <input id="slCentro" type="text" class="field-control" placeholder="Ej: Centro Médico Caballito" required />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="slBarrio" class="field-label">Barrio / Ciudad *</label>
+                <input id="slBarrio" type="text" class="field-control" placeholder="Ej: Belgrano, CABA" required />
+              </div>
+              <div class="field-group">
+                <label for="slEspecialidad" class="field-label">Especialidad principal *</label>
+                <input id="slEspecialidad" type="text" class="field-control" placeholder="Ej: Diagnóstico por imágenes / Ecografías" required />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="slProfs" class="field-label">Profesionales</label>
+                <select id="slProfs" class="field-control">
+                  <option value="1-2 profesionales">1 a 2 profesionales</option>
+                  <option value="3-8 profesionales" selected>3 a 8 profesionales</option>
+                  <option value="9-20 profesionales">9 a 20 profesionales</option>
+                  <option value="Más de 20 profesionales">Más de 20 profesionales</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="slSistema" class="field-label">Sistema actual</label>
+                <input id="slSistema" type="text" class="field-control" value="Teléfono / WhatsApp / Email" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="slContacto" class="field-label">WhatsApp o email de contacto *</label>
+              <input id="slContacto" type="text" class="field-control" placeholder="11 5555-1234 o direccion@tucentro.com.ar" required />
+            </div>
+            <button id="seoLeadSubmit" type="submit" class="btn btn-primary" style="width:100%;">Activar piloto 60 días sin cargo</button>
+          </form>
+          <div id="seoLeadSuccess" class="form-success" style="display:none;margin-top:12px;" aria-live="polite">
+            <strong>¡Solicitud recibida!</strong> Código: <code id="seoLeadCode">—</code>. Te contactamos en menos de 24 hs hábiles.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2 class="section-title">Dudas concretas antes de arrancar.</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>¿Cada tipo de estudio puede mostrar una preparación diferente?</span>
+              <span class="faq-icon">−</span>
+            </button>
+            <div class="faq-panel">Sí. Las indicaciones previas se adaptan automáticamente según el tipo de prestación (ecografía abdominal, estudios ginecológicos, radiología, etc.).</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿El paciente tiene que registrarse con contraseña para pedir turno de estudio?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">No. Elige estudio, prepaga y horario en el portal sin crear clave, y gestiona cambios desde su enlace único /turno/[token].</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>¿Cuánto demora configurar nuestro centro de diagnóstico?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel">En el Piloto Fundadores (60 días sin cargo) cargamos tus equipos/salas, estudios, duraciones y reglas de prepagas en 48 hs hábiles.</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 28px;">
+          <h3 style="font-size: 0.96rem; margin: 0 0 8px;">Otras soluciones Clino en Argentina</h3>
+          <div class="seo-interlinks">
+            <a href="/" class="seo-pill-link">Inicio Clino</a>
+          <a href="/alternativa-drapp" class="seo-pill-link">Alternativa a DrApp</a>
+          <a href="/turnero-sin-comision" class="seo-pill-link">Turnero sin comisión</a>
+          <a href="/turnero-odontologia" class="seo-pill-link">Turnero odontología</a>
+          <a href="/turnero-kinesiologia" class="seo-pill-link">Turnero kinesiología</a>
+          <a href="/coworking-medico" class="seo-pill-link">Coworking médico</a>
+          <a href="/historia-clinica-ley-26529" class="seo-pill-link">HC Ley 26.529</a>
+          <a href="/alternativa-iturnos" class="seo-pill-link">Alternativa a iTurnos</a>
+          <a href="/alternativa-doctoralia" class="seo-pill-link">Alternativa a Doctoralia</a>
+          <a href="/turnero-ginecologia-obstetricia" class="seo-pill-link">Turnero ginecología</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>clino</strong> · Portal propio y gestión ambulatoria en Argentina.
+        <div style="margin-top: 4px; font-size: 0.78rem;">Ley 25.326 (Datos Personales) · Ley 26.529 (Historia Clínica) · Ley 27.553 (Receta Digital).</div>
+      </div>
+      <div class="footer-links">
+        <a href="https://clino-app-khaki.vercel.app/" target="_blank" rel="noopener">Buscador Clino</a>
+        <a href="https://clino-app-khaki.vercel.app/alta" target="_blank" rel="noopener">Alta 60d</a>
+        <a href="https://clino-app-khaki.vercel.app/privacidad" target="_blank" rel="noopener">Privacidad</a>
+        <a href="https://clino-app-khaki.vercel.app/terminos" target="_blank" rel="noopener">Términos</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/lead-widget.js" defer></script>
+</body>
+</html>

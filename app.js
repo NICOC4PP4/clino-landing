@@ -345,10 +345,45 @@ function initFAQ() {
   }
 }
 
+// 6. Generador instantáneo de vista previa personalizada (sin llamadas al servidor)
+function initInstantPreview() {
+  const form = document.getElementById("instantPreviewForm");
+  if (!form) return;
+  const nameInput = document.getElementById("ipClinicName");
+  const barrioInput = document.getElementById("ipBarrio");
+  const specSelect = document.getElementById("ipSpecialty");
+  const resultBox = document.getElementById("ipResultBox");
+  const liveLink = document.getElementById("ipLiveLink");
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    const name = (nameInput && nameInput.value ? nameInput.value : "").trim() || "Tu Consultorio";
+    const barrio = (barrioInput && barrioInput.value ? barrioInput.value : "").trim() || "CABA";
+    const specs = (specSelect && specSelect.value ? specSelect.value : "Clínica Médica,Especialidades").trim();
+    const params = new URLSearchParams({
+      name: name,
+      barrio: barrio,
+      specialties: specs,
+      insurers: "OSDE,Swiss Medical,Galeno,Particular",
+      system: "WhatsApp manual / Excel"
+    });
+    const url = "./demo.html?" + params.toString();
+    if (liveLink) {
+      liveLink.setAttribute("href", url);
+      liveLink.textContent = "Abrir vista previa de " + name + " →";
+    }
+    if (resultBox) {
+      resultBox.style.display = "flex";
+    }
+    window.open(url, "_blank", "noopener");
+  });
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   initMobileMenu();
   initDemoTabsAndRules();
   initROICalculator();
   initFounderForm();
   initFAQ();
+  initInstantPreview();
 });

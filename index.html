@@ -379,6 +379,42 @@
             </div>
           </div>
         </div>
+
+        <div class="instant-preview-card">
+          <span class="eyebrow" style="margin: 0;">Probá con tu propia marca · Sin registro</span>
+          <h3>Armá la vista previa de tu consultorio en 10 segundos</h3>
+          <p style="margin: 0; font-size: 0.88rem; color: var(--ink-muted);">
+            Ingresá el nombre, barrio y rubro para abrir al instante una maqueta interactiva personalizada con tus reglas y calculadora de ROI.
+          </p>
+          <form id="instantPreviewForm" class="instant-preview-form" novalidate>
+            <div class="field-group" style="margin: 0;">
+              <label for="ipClinicName" class="field-label">Nombre de tu consultorio o centro</label>
+              <input id="ipClinicName" type="text" class="field-control" placeholder="Ej: Consultorios Belgrano Norte" required />
+            </div>
+            <div class="field-group" style="margin: 0;">
+              <label for="ipBarrio" class="field-label">Barrio / Ciudad</label>
+              <input id="ipBarrio" type="text" class="field-control" placeholder="Ej: Belgrano, CABA" />
+            </div>
+            <div class="field-group" style="margin: 0;">
+              <label for="ipSpecialty" class="field-label">Tipo de centro</label>
+              <select id="ipSpecialty" class="field-control">
+                <option value="Clínica Médica,Especialidades,Policonsultorio">Policonsultorio / Clínica</option>
+                <option value="Odontología,Implantes,Ortodoncia">Odontología</option>
+                <option value="Kinesiología,Osteopatía,RPG">Kinesiología / Rehab</option>
+                <option value="Ginecología,Obstetricia,PAP y Colposcopía">Ginecología y Obstetricia</option>
+                <option value="Alquiler de consultorios,Psicología,Nutrición">Coworking médico / Psi</option>
+                <option value="Diagnóstico por Imágenes,Ecografías,Radiología">Diagnóstico por Imágenes</option>
+              </select>
+            </div>
+            <button id="ipSubmitBtn" type="submit" class="btn btn-primary" style="white-space: nowrap;">
+              Ver mi vista previa →
+            </button>
+          </form>
+          <div id="ipResultBox" class="instant-preview-result" style="display: none;" aria-live="polite">
+            <span>Tu maqueta personalizada quedó lista (sin indexar en Google).</span>
+            <a id="ipLiveLink" href="./demo.html" target="_blank" rel="noopener" style="font-weight: 700; color: var(--brand); text-decoration: none;">Abrir vista previa →</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -709,6 +745,22 @@
           <a href="/historia-clinica-ley-26529" class="seo-hub-link">
             <strong>Historia clínica Ley 26.529 →</strong>
             <span>Evoluciones inmutables con cadena SHA-256, roles estrictos y exportación Ley 25.326.</span>
+          </a>
+          <a href="/alternativa-iturnos" class="seo-hub-link">
+            <strong>Alternativa a iTurnos en Argentina →</strong>
+            <span>Reservas con DNI sin obligar a crear cuenta ni recordar contraseña, y link <code>/turno/[token]</code>.</span>
+          </a>
+          <a href="/alternativa-doctoralia" class="seo-hub-link">
+            <strong>Alternativa a Doctoralia sin competencia →</strong>
+            <span>Portal propio <code>/c/tu-centro</code> sin colegas compitiendo al lado y base CSV 100% tuya.</span>
+          </a>
+          <a href="/turnero-ginecologia-obstetricia" class="seo-hub-link">
+            <strong>Turnero para ginecología y obstetricia →</strong>
+            <span>Preparación automática para PAP/Colpo, filtro 1.ª vez y bandeja de recetas Ley 27.553.</span>
+          </a>
+          <a href="/turnero-diagnostico-imagenes" class="seo-hub-link">
+            <strong>Turnero para diagnóstico por imágenes →</strong>
+            <span>Ayuno y preparación dinámica por estudio, validación previa de prepaga y 0% peaje.</span>
           </a>
         </div>
 
