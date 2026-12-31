@@ -649,14 +649,136 @@
         "growon": "growon-agency-salud"
       };
 
+      const LEAD_PRESETS = {
+        "consultorios-vip-palermo": {
+          name: "Consultorios VIP — Alquiler de Consultorios Palermo",
+          barrio: "Palermo",
+          address: "Palermo, CABA",
+          insurers: "Particular,Prepagas según profesional",
+          specialties: "Alquiler de consultorios por hora,Salud y Estética",
+          system: "WhatsApp manual",
+          portal: APP_BASE + "/c/consultorios-vip-palermo"
+        },
+        "consultorios-fusis-belgrano": {
+          name: "Consultorios Fusis — Alquiler de Consultorios y Gabinetes",
+          barrio: "Belgrano",
+          address: "Moldes 2076, Belgrano, CABA",
+          insurers: "Particular,Prepagas según profesional",
+          specialties: "Alquiler de consultorios por hora,Gabinetes salud",
+          system: "WhatsApp manual",
+          portal: APP_BASE + "/c/consultorios-fusis-belgrano"
+        },
+        "marketing-medico-habla": {
+          name: "marketing.médico (by habla.agency)",
+          barrio: "CABA",
+          address: "Buenos Aires, Argentina",
+          insurers: "Alianza B2B",
+          specialties: "Marketing Digital para Médicos,Consultorios",
+          system: "Partner 1->N",
+          portal: APP_BASE + "/c/marketing-medico-habla"
+        },
+        "echo-influence-salud": {
+          name: "ECHO Influence Agency (Vertical Salud)",
+          barrio: "CABA",
+          address: "Buenos Aires, Argentina",
+          insurers: "Alianza B2B",
+          specialties: "Contenido y Automatización para Clínicas",
+          system: "Partner 1->N",
+          portal: APP_BASE + "/c/echo-influence-salud"
+        },
+        "buhomedia-salud": {
+          name: "BuhoMedia (Profesionales de la Salud)",
+          barrio: "CABA",
+          address: "Cuba 1745, CABA",
+          insurers: "Alianza B2B",
+          specialties: "Marketing Digital Ético para Salud",
+          system: "Partner 1->N",
+          portal: APP_BASE + "/c/buhomedia-salud"
+        },
+        "centro-medico-caballito": {
+          name: "Centro Médico Caballito (Medic Center SRL)",
+          barrio: "Caballito",
+          address: "Av. Directorio 1662",
+          insurers: "OSDE,Swiss Medical,Particular",
+          specialties: "Clínica Médica,Ginecología,Pediatría,Odontología,27 Especialidades",
+          system: "WhatsApp manual",
+          portal: APP_BASE + "/c/centro-medico-caballito"
+        },
+        "consultorios-plaza-caballito": {
+          name: "Consultorios Plaza",
+          barrio: "Caballito",
+          address: "Otamendi 629",
+          insurers: "OSDE,Swiss Medical,Particular",
+          specialties: "Clínica Médica,Especialidades",
+          system: "Teléfono / WhatsApp",
+          portal: APP_BASE + "/c/consultorios-plaza-caballito"
+        },
+        "odontologia-caballito": {
+          name: "Odontología Caballito",
+          barrio: "Caballito",
+          address: "Av. Rivadavia 4704 1° C",
+          insurers: "Particular,Prepagas",
+          specialties: "Odontología,Implantología,Ortodoncia",
+          system: "WhatsApp manual",
+          portal: APP_BASE + "/c/odontologia-caballito"
+        },
+        "soler-wellness-place-palermo": {
+          name: "SOLER Wellness Place — Alquiler de Consultorios Médicos",
+          barrio: "Palermo",
+          address: "Niceto Vega 4647",
+          insurers: "Particular,Prepagas según profesional",
+          specialties: "Alquiler de consultorios médicos,Wellness",
+          system: "Agenda gestionada por el espacio",
+          portal: APP_BASE + "/c/soler-wellness-place-palermo"
+        },
+        "consultorios-olaguer-belgrano": {
+          name: "Consultorios Olaguer — Alquiler de Consultorios",
+          barrio: "Belgrano",
+          address: "Virrey Olaguer y Feliú 2462",
+          insurers: "Particular,Prepagas según profesional",
+          specialties: "Alquiler de consultorios por hora,Profesionales de la salud",
+          system: "Secretaría / formulario web",
+          portal: APP_BASE + "/c/consultorios-olaguer-belgrano"
+        },
+        "eros-rehab-palermo": {
+          name: "Eros Rehab — Kinesiología, Osteopatía y Nutrición",
+          barrio: "Palermo",
+          address: "Av. Santa Fe 3389",
+          insurers: "Particular,Reintegros",
+          specialties: "Kinesiología,Osteopatía,Nutrición deportiva",
+          system: "WhatsApp manual",
+          portal: APP_BASE + "/c/eros-rehab-palermo"
+        },
+        "abproject-salud": {
+          name: "ABProject Salud",
+          barrio: "CABA",
+          address: "Anchorena 1283 3°, CABA",
+          insurers: "Alianza B2B",
+          specialties: "Marketing Médico,Cirugía Plástica,Medicina Estética,Salud",
+          system: "Partner 1->N",
+          portal: APP_BASE + "/c/abproject-salud"
+        },
+        "growon-agency-salud": {
+          name: "GrowOn Agency (Vertical Centros Médicos)",
+          barrio: "CABA",
+          address: "Buenos Aires, Argentina",
+          insurers: "Alianza B2B",
+          specialties: "Marketing para Centros Médicos,Generación de Turnos",
+          system: "Partner 1->N",
+          portal: APP_BASE + "/c/growon-agency-salud"
+        }
+      };
+
       const params = new URLSearchParams(window.location.search);
-      const clinicName = (params.get("name") || "Centro Médico Caballito").trim();
-      const barrio = (params.get("barrio") || "CABA").trim();
-      const address = (params.get("address") || (barrio + ", CABA")).trim();
-      const currentSystem = (params.get("system") || "WhatsApp manual").trim();
-      const rawSpecs = (params.get("specialties") || "Clínica Médica,Ginecología,Pediatría")
+      const leadKey = (params.get("lead") || "").trim().toLowerCase();
+      const preset = LEAD_PRESETS[leadKey] || null;
+      const clinicName = (params.get("name") || (preset && preset.name) || "Centro Médico Caballito").trim();
+      const barrio = (params.get("barrio") || (preset && preset.barrio) || "CABA").trim();
+      const address = (params.get("address") || (preset && preset.address) || (barrio + ", CABA")).trim();
+      const currentSystem = (params.get("system") || (preset && preset.system) || "WhatsApp manual").trim();
+      const rawSpecs = (params.get("specialties") || (preset && preset.specialties) || "Clínica Médica,Ginecología,Pediatría")
         .split(",").map(function (s) { return s.trim(); }).filter(Boolean);
-      const rawInsurers = (params.get("insurers") || "OSDE,Swiss Medical,Particular")
+      const rawInsurers = (params.get("insurers") || (preset && preset.insurers) || "OSDE,Swiss Medical,Particular")
         .split(",").map(function (s) { return s.trim(); }).filter(Boolean);
 
       const lowerAll = (clinicName + " " + currentSystem + " " + rawSpecs.join(" ") + " " + rawInsurers.join(" ")).toLowerCase();
@@ -685,6 +807,8 @@
       let resolvedPortal = "";
       if (portalParam && portalParam.startsWith(APP_BASE + "/c/")) {
         resolvedPortal = portalParam;
+      } else if (preset && preset.portal) {
+        resolvedPortal = preset.portal;
       } else {
         const lowerName = clinicName.toLowerCase();
         for (const key in PORTAL_MAP) {
