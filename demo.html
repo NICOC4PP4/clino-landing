@@ -132,11 +132,12 @@
     }
     .proto-live-card-url {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       background: rgba(255, 255, 255, 0.09);
       padding: 8px 11px;
       border-radius: 8px;
-      word-break: break-all;
+      overflow-wrap: anywhere;
+      word-break: normal;
       color: #FFFFFF;
     }
     .proto-mode-module {
@@ -657,7 +658,16 @@
         "grupo pediatrico belgrano r": "grupo-pediatrico-belgrano-r",
         "pedimage": "pedimage-belgrano",
         "centro larrea": "centro-larrea-salud-mental",
-        "dental corp": "dental-corp-caballito"
+        "dental corp": "dental-corp-caballito",
+        "espacio caminos": "espacio-caminos-caballito",
+        "centro médico belgrano": "centro-medico-belgrano",
+        "centro medico belgrano": "centro-medico-belgrano",
+        "palermo dental": "palermo-dental",
+        "pérez macazaga": "perez-macazaga-odontologia-colegiales",
+        "perez macazaga": "perez-macazaga-odontologia-colegiales",
+        "dok kinesiología": "dok-kinesiologia-belgrano",
+        "dok kinesiologia": "dok-kinesiologia-belgrano",
+        "dci": "dci-palermo"
       };
 
       const LEAD_PRESETS = {
@@ -868,6 +878,61 @@
           specialties: "Odontología y estética dental,Implantes,Ortodoncia",
           system: "WhatsApp manual",
           portal: APP_BASE + "/c/dental-corp-caballito"
+        },
+        // --- Sprints 1–3 restantes (IG DM y Llamados) ---
+        "espacio-caminos-caballito": {
+          name: "Consultorios Espacio Caminos",
+          barrio: "Caballito",
+          address: "Av. Rivadavia 4704",
+          insurers: "Particular,Reintegros",
+          specialties: "Psicología,Alquiler consultorios psi",
+          system: "Teléfono / WhatsApp",
+          portal: APP_BASE + "/c/espacio-caminos-caballito"
+        },
+        "centro-medico-belgrano": {
+          name: "Centro Médico Belgrano",
+          barrio: "Núñez / Belgrano",
+          address: "Belgrano, CABA",
+          insurers: "OSDE,Swiss Medical,Particular",
+          specialties: "Clínica Médica,Especialidades",
+          system: "WhatsApp manual",
+          portal: APP_BASE + "/c/centro-medico-belgrano"
+        },
+        "palermo-dental": {
+          name: "Palermo Dental",
+          barrio: "Palermo",
+          address: "Güemes 4474, Of. 101",
+          insurers: "Particular,Prepagas",
+          specialties: "Odontología,Estética dental,Ortodoncia",
+          system: "WhatsApp manual",
+          portal: APP_BASE + "/c/palermo-dental"
+        },
+        "perez-macazaga-odontologia-colegiales": {
+          name: "Pérez Macazaga Odontología Integral",
+          barrio: "Colegiales",
+          address: "Palpa 3491",
+          insurers: "Particular,Prepagas",
+          specialties: "Odontología,Implantes,Carillas,Urgencias",
+          system: "WhatsApp manual",
+          portal: APP_BASE + "/c/perez-macazaga-odontologia-colegiales"
+        },
+        "dok-kinesiologia-belgrano": {
+          name: "DOK Kinesiología (Sede Belgrano)",
+          barrio: "Belgrano",
+          address: "Av. Congreso 2595, 1er Piso",
+          insurers: "Obras sociales,Particular",
+          specialties: "Kinesiología,Osteopatía,RPG",
+          system: "WhatsApp manual",
+          portal: APP_BASE + "/c/dok-kinesiologia-belgrano"
+        },
+        "dci-palermo": {
+          name: "DCI — Diagnóstico Científico Integral",
+          barrio: "Palermo",
+          address: "Humboldt 1990",
+          insurers: "OSDE,Swiss Medical,Galeno,Particular",
+          specialties: "Ecografías,Doppler,Eco Cardiología,PAP y Colposcopía,Mamografía",
+          system: "Formulario web / Teléfono",
+          portal: APP_BASE + "/c/dci-palermo"
         }
       };
 
