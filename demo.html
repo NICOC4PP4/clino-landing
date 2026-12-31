@@ -646,7 +646,18 @@
         "consultorios olaguer": "consultorios-olaguer-belgrano",
         "eros rehab": "eros-rehab-palermo",
         "abproject": "abproject-salud",
-        "growon": "growon-agency-salud"
+        "growon": "growon-agency-salud",
+        "espacio humano": "espacio-humano-caballito",
+        "odontocentro": "odontocentro-belgrano",
+        "belgrano studio dental": "belgrano-studio-dental",
+        "vilella": "centro-medico-vilella",
+        "virrey del pino": "centro-odontologico-virrey-del-pino",
+        "sandra paredes": "ckr-sandra-paredes",
+        "grupo pediátrico belgrano r": "grupo-pediatrico-belgrano-r",
+        "grupo pediatrico belgrano r": "grupo-pediatrico-belgrano-r",
+        "pedimage": "pedimage-belgrano",
+        "centro larrea": "centro-larrea-salud-mental",
+        "dental corp": "dental-corp-caballito"
       };
 
       const LEAD_PRESETS = {
@@ -766,6 +777,97 @@
           specialties: "Marketing para Centros Médicos,Generación de Turnos",
           system: "Partner 1->N",
           portal: APP_BASE + "/c/growon-agency-salud"
+        },
+        // --- Ola 2 ---
+        "espacio-humano-caballito": {
+          name: "Espacio Humano — Consultorios y Salas",
+          barrio: "Caballito",
+          address: "Av. La Plata 213, Piso 2",
+          insurers: "Particular,Prepagas según profesional",
+          specialties: "Alquiler de consultorios por hora,Salas de reuniones,Profesionales de la salud",
+          system: "WhatsApp / coordinación manual",
+          portal: APP_BASE + "/c/espacio-humano-caballito"
+        },
+        "odontocentro-belgrano": {
+          name: "ODONTOCENTRO (Belgrano)",
+          barrio: "Belgrano",
+          address: "Av. Congreso 2444",
+          insurers: "Particular,Prepagas",
+          specialties: "Odontología,Implantes,Ortodoncia",
+          system: "WhatsApp manual",
+          portal: APP_BASE + "/c/odontocentro-belgrano"
+        },
+        "belgrano-studio-dental": {
+          name: "Belgrano Studio Dental",
+          barrio: "Belgrano",
+          address: "Zapiola 1595",
+          insurers: "Particular,Prepagas",
+          specialties: "Odontología general,Ortodoncia,Estética dental",
+          system: "WhatsApp / formulario web",
+          portal: APP_BASE + "/c/belgrano-studio-dental"
+        },
+        "centro-medico-vilella": {
+          name: "Centro Médico Vilella",
+          barrio: "Belgrano R",
+          address: "Av. de los Incas 3536",
+          insurers: "OSDE,Swiss Medical,OMINT",
+          specialties: "Ecografía,Traumatología,Laboratorio,Clínica Médica",
+          system: "Email y teléfono",
+          portal: APP_BASE + "/c/centro-medico-vilella"
+        },
+        "centro-odontologico-virrey-del-pino": {
+          name: "Centro Odontológico Virrey del Pino",
+          barrio: "Belgrano",
+          address: "Virrey del Pino 2433",
+          insurers: "OSDE,Swiss Medical,Particular",
+          specialties: "Odontología,Implantes,Ortodoncia",
+          system: "Turnero con usuario y contraseña",
+          portal: APP_BASE + "/c/centro-odontologico-virrey-del-pino"
+        },
+        "ckr-sandra-paredes": {
+          name: "Centro de Kinesiología y Rehabilitación — Lic. Sandra Paredes",
+          barrio: "Caballito",
+          address: "Av. Rivadavia 5725, 5º A",
+          insurers: "OSDE,Swiss Medical,Galeno,Particular",
+          specialties: "Kinesiología y rehabilitación,RPG,Rehabilitación vestibular y ATM",
+          system: "WhatsApp manual",
+          portal: APP_BASE + "/c/ckr-sandra-paredes"
+        },
+        "grupo-pediatrico-belgrano-r": {
+          name: "Grupo Pediátrico Belgrano R",
+          barrio: "Belgrano R",
+          address: "Crámer 1765",
+          insurers: "OSDE,Particular",
+          specialties: "Pediatría,Dermatología pediátrica,Cardiología y ecodoppler cardíaco",
+          system: "iTurnos",
+          portal: APP_BASE + "/c/grupo-pediatrico-belgrano-r"
+        },
+        "pedimage-belgrano": {
+          name: "PEDimage Diagnóstico Pediátrico Integral",
+          barrio: "Belgrano",
+          address: "Amenábar 2446",
+          insurers: "OSDE,Swiss Medical,Particular",
+          specialties: "Ecografías pediátricas,Ecografía general y obstétrica,Radiología",
+          system: "Formulario web y teléfono",
+          portal: APP_BASE + "/c/pedimage-belgrano"
+        },
+        "centro-larrea-salud-mental": {
+          name: "Centro Larrea de Salud Mental",
+          barrio: "Recoleta",
+          address: "Larrea 1007, Piso 9 B",
+          insurers: "OSDE,Swiss Medical,Particular",
+          specialties: "Psiquiatría,Psicología,Psicopedagogía",
+          system: "Teléfono / WhatsApp",
+          portal: APP_BASE + "/c/centro-larrea-salud-mental"
+        },
+        "dental-corp-caballito": {
+          name: "Dental Corp Clínica Odontológica",
+          barrio: "Caballito",
+          address: "Av. Rivadavia 4963, Local 37",
+          insurers: "OSDE,Swiss Medical,Particular",
+          specialties: "Odontología y estética dental,Implantes,Ortodoncia",
+          system: "WhatsApp manual",
+          portal: APP_BASE + "/c/dental-corp-caballito"
         }
       };
 
@@ -800,6 +902,9 @@
         clinicName.toLowerCase().includes("kinesi") ||
         clinicName.toLowerCase().includes("rehab") ||
         (!isPoli && (lowerAll.includes("kinesi") || lowerAll.includes("osteopat")))
+      );
+      const isDiagnostico = !isAgency && !isCoworking && !isPoli && !isOdonto && !isKinesio && (
+        lowerAll.includes("diagnóstico") || lowerAll.includes("ecograf") || lowerAll.includes("radiolog")
       );
 
       // Resolve real live portal URL
@@ -961,6 +1066,12 @@
         heroTitle.innerHTML = 'Reprogramá sesiones sin ida y vuelta en <span class="serif-em" style="color: var(--brand);">' + esc(clinicName.split("—")[0].trim()) + '</span>.';
         heroSub.textContent = "En tratamientos de varias sesiones, cada cancelación por WhatsApp se vuelve un laberinto. Con Clino el paciente libera o mueve su horario desde un link sin clave.";
         valueNote.textContent = "Podés activar seña particular opcional directa a tu cuenta (0% comisión Clino) y enviar la preparación previa según la sesión.";
+      } else if (isDiagnostico) {
+        verticalPill.textContent = "Diagnóstico · Prep. automática";
+        heroEyebrow.textContent = "Portal de diagnóstico por imágenes · " + barrio;
+        heroTitle.innerHTML = 'Estudios con preparación automática en <span class="serif-em" style="color: var(--brand);">' + esc(clinicName.split("(")[0].trim()) + '</span>.';
+        heroSub.textContent = "El paciente elige estudio sin crear clave, valida su prepaga y ve la preparación previa antes de confirmar. Si reprograma, libera el horario solo con un link.";
+        valueNote.textContent = "Menos estudios suspendidos por falta de ayuno o preparación incompleta, y 0% cargo de gestión al paciente.";
       } else {
         verticalPill.textContent = "Policonsultorio · CABA";
         heroEyebrow.textContent = "Portal propio personalizado · " + barrio;
@@ -998,7 +1109,12 @@
       simInsurers.forEach(function (ins) {
         const opt = document.createElement("option");
         opt.value = ins;
-        opt.textContent = ins === "Particular" ? "Particular (Seña directa 0% comisión)" : ins + " — Plan habitual";
+        opt.textContent =
+          ins === "Particular"
+            ? "Particular (Seña directa 0% comisión)"
+            : ins === "Prepagas"
+            ? "Prepagas (configurable por plan)"
+            : ins + " — Plan habitual";
         covSelect.appendChild(opt);
       });
       if (!simInsurers.some(function (x) { return x.toLowerCase().includes("galeno"); })) {
@@ -1156,6 +1272,9 @@
           '<div class="rule-status">Preparación automática · ' + esc(s.title) + '</div>' +
           '<p class="rule-copy">' + esc(s.body) + '</p>' +
           '<p class="rule-copy" style="margin-top:8px; font-size:0.8rem; color:var(--ink-muted);">El paciente ve esta guía antes de confirmar y carga el PDF en la bandeja clínica separada del WhatsApp.</p>';
+      }
+      if (isDiagnostico) {
+        studySel.value = "eco";
       }
       studySel.addEventListener("change", renderStudy);
       renderStudy();
